@@ -11,6 +11,10 @@
 
 SemaLingua is a **cognitive encoding system** that compresses natural language conversations into semantic structure — preserving 100% of meaning while reducing tokens by 80-90%.
 
+It has two primary uses:
+1. **Session compaction** — compressing conversation history to stay within token limits
+2. **Memory crystals** — durable agent memory indexed in HISTORY_MAP for continuity across sessions
+
 Natural language is optimized for human speech. SemaLingua is optimized for how AI actually thinks: hierarchical, causal, relational.
 
 ---
@@ -78,6 +82,7 @@ learning: emoji-sequence == identity | order matters
 | [FORMAT](FORMAT.md) | SL syntax reference |
 | [EXAMPLES](EXAMPLES.md) | 4 real-world compressions |
 | [INTEGRATION](INTEGRATION.md) | OpenClaw integration guide |
+| [MEMORY_CRYSTAL](MEMORY_CRYSTAL.md) | Memory crystal & HISTORY_MAP spec |
 | [CONTRIBUTING](CONTRIBUTING.md) | How to contribute |
 | [WHITEPAPER](WHITEPAPER.md) | Deep dive & benchmarks |
 

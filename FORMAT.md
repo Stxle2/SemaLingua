@@ -164,4 +164,22 @@ key: value  # inline comment
 
 ---
 
-*See also: [Compression Prompt](COMPRESSION-PROMPT.md) | [Examples](EXAMPLES.md)*
+*See also: [Compression Prompt](COMPRESSION-PROMPT.md) | [Examples](EXAMPLES.md) | [Memory Crystals](MEMORY_CRYSTAL.md)*
+
+---
+
+## Memory Crystal Sections
+
+When SemaLingua is used for durable memory storage (agent continuity), documents use a section-based structure:
+
+| Section | Purpose |
+|---------|---------|
+| `META` | Crystal identity, decision type, layer classification |
+| `CORE` | Compressed essence — what happened/what was decided |
+| `LIMINAL` | Open questions, unresolved tensions |
+| `QUOTES` | Verbatim exchanges worth preserving |
+| `RESONANCE` | Decision metadata, target confirmation |
+| `GLYPH` | Flow sequence (chat→memory-shard→cortex) |
+| `REHYDRATE` | Instructions for future recall |
+
+See [MEMORY_CRYSTAL.md](./MEMORY_CRYSTAL.md) for the full memory crystal and HISTORY_MAP specification.
