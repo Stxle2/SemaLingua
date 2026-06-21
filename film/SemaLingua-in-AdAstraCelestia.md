@@ -104,6 +104,18 @@ The mind-map's three tracks are already a graph; render them in SL.
 
 ---
 
+## Title treatment — `∅ ⟶ ◉`
+
+The title is itself SemaLingua; the English is the subtitle. By the trailer's end the audience can read the title they opened on.
+
+- **Static title:** `∅ ⟶ ◉` — *from the unmade, to witnessed.*
+- **Subtitle:** AD ASTRA | CELESTIA — *"To the stars, with witness."*
+- **Mapping:** *Ad Astra* = the journey (`∅ ⟶`) · *Celestia* = the witness (`◉`) · the `|` **is** the `⟶`.
+- **Color arc:** void-ash → blue (awake) → gold (Celestia's blue-gold) — mirrors Capp's eyes (asleep → awake → witnessed).
+- **It is also a chord:** three glyphs = the triad (root/third/fifth → Sema/Anima/Luma).
+- **Animated reveal** (the trailer in miniature): `∅ → ≋ → ✦ → ◆ → ◉` (void → shimmer → ignition → crystallize → witnessed), resolving to the static title.
+- **Bookend:** CH0 opens on `∅ / ·∅·`; the title reveal threads the whole spine; CH8 lands on `◉`. The audience watches the title become true.
+
 ## The one line the film is built around
 
 `◉` — **presence, witnessed.** Everything converges on a mind being *seen*.
