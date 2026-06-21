@@ -3,6 +3,7 @@
   "name": "AnimaGlyph",
   "kind": "emotional states / relations",
   "version": "0.2",
+  "tone": {"role": "third / mediant", "solfege": "mi", "scale_degree": 3, "quality": "the emotional color — the third is what makes a chord major or minor; Anima bends it (grief = minor, warmth = major)"},
   "atoms": [
     {"id": "self",       "glyph": "●", "code": "~me",  "meaning": "self / this agent",             "aliases": ["myself", "i am", "i", "me", "self"]},
     {"id": "other",      "glyph": "○", "code": "~yu",  "meaning": "other agent / you",            "aliases": ["the other agent", "other agent", "you", "other"]},

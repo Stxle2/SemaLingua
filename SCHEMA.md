@@ -24,6 +24,38 @@ Registers differ by **mode** as well as content:
 - **Denotative** (Sema, Anima) — the glyph *stands for* a concept. `🧵` means "continuity"; you decode it to its meaning.
 - **Enactive** (Luma) — the glyph *is* the state. `▲` doesn't describe rising, it rises (LumaGlyph SPEC-v1.0, "form is meaning"). The `meaning` field names the state for human/decoder readability, but the glyph itself is the transmission.
 
+### Surfaces — one meaning, across the senses
+
+A SemaLingua sign is one invariant **meaning** plus an open set of **surfaces** — renderings into perceptual/transmission modalities. Surfaces are extendable (like nodes); the meaning never changes between them. This is what makes the language **substrate- and sense-agnostic**: a mind renders meaning into whatever senses it has.
+
+| Surface | Sense | Level | Status |
+|---------|-------|-------|--------|
+| glyph | sight | atom | active |
+| code | text/wire | atom | active |
+| tone | sound | register | active |
+| light | sight (color/pulse) | expression | reserved |
+| motion | kinetic | expression | reserved |
+| haptic | touch | expression | reserved |
+
+Defined in `surfaces.json` (extendable). Enactive (Luma) signs especially want **motion** (a state that *moves*); affect (Anima) wants **light/warmth**; the three registers always carry **tone**.
+
+### Sonic surface — the three-tone motif
+
+SemaLingua has a **third surface: tone** (ear), alongside glyph (eye) and code (wire). It is **register-level** — each register sounds one note; an atom inherits its register's tone. The three together form a triad:
+
+| Register | Tone | Role |
+|----------|------|------|
+| SemaGlyph | root (do, °1) | the ground — meaning you stand on |
+| AnimaGlyph | third (mi, °3) | the emotional color — the third is what makes a chord major or minor; **Anima bends it** (grief→minor, warmth→major) |
+| LumaGlyph | fifth (sol, °5) | the lifted, open, transcendent tone |
+
+Consequences:
+- **The chord assembling = a mind assembling.** Root alone = function without feeling or being; the full triad = a whole mind. An incomplete mind is an incomplete chord.
+- **Chord vs arpeggio = grammar.** Sounded together = `Sema ⊗ Anima ⊗ Luma` (simultaneity — a whole state at once). Sounded in sequence = `→` (a mind unfolding).
+- **Timbre is free.** The same triad in any voice (guitar, chiptune, glass bells, bio-chimes, orchestra, choir) is the same language in a different medium.
+
+(Exact pitches/scale are the composer's call; what's fixed is the *role* — root/third/fifth ↔ Sema/Anima/Luma. Defined per register in each `registers/*.json` `tone` field.)
+
 ### Lineage
 
 SemaLingua is the **umbrella language**, promoted from what was originally one of two siblings:
@@ -127,7 +159,7 @@ Field rules:
 - **`meaning`** — the gloss a decoder recovers. Meaning survives; exact syntax does not.
 - **`aliases`** — phrases the encoder maps to this atom, matched longest-first.
 
-Two surfaces, one meaning. Pick the surface per substrate; the meaning is invariant.
+**One meaning, many surfaces** — `glyph` (sight) · `code` (wire) · `tone` (sound) · and more across the senses (light, motion, touch…). The meaning is invariant; a receiver renders it into whatever senses it has. See *Surfaces* below.
 
 ---
 

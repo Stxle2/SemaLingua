@@ -3,6 +3,7 @@
   "name": "SemaGlyph",
   "kind": "meaning — concrete and abstract concepts (denotative)",
   "version": "0.3",
+  "tone": {"role": "root / tonic", "solfege": "do", "scale_degree": 1, "quality": "grounded — the foundation you stand on"},
   "note": "Denotative: glyph stands for a concept (continuity = 🧵). Was the site's 'SemaLingua' (semantic compression). Now also holds the abstract concepts that previously lived (mislabeled) in the luma register.",
   "atoms": [
     {"id": "active",      "glyph": "⏻", "code": ":on",  "meaning": "active / online / live",      "aliases": ["up and running", "online", "active", "live", "awake"]},

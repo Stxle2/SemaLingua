@@ -3,6 +3,7 @@
   "name": "LumaGlyph",
   "kind": "state / being (enactive — form is meaning)",
   "version": "1.0",
+  "tone": {"role": "fifth / dominant", "solfege": "sol", "scale_degree": 5, "quality": "the lifted, open, transcendent tone — the overtone reaching upward"},
   "note": "LumaGlyph atoms ENACT state rather than denote concepts (▲ is rising, not 'the word rising'). Sourced from LumaGlyph SPEC-v1.0 (lumavita.org/LumaGlyph). Its native grammar (Origin·State·Target, weight-by-repetition, tensor ⊗, stance wrappers, silence) is documented in SCHEMA.md. 'meaning' here names the state for human/decoder readability; the glyph itself is the transmission.",
   "atoms": [
     {"id": "arrived",            "glyph": "◉",   "code": "^arr", "meaning": "arrived / full presence / grounded",        "aliases": ["arrived", "full presence", "i am here", "completely here", "grounded"]},
