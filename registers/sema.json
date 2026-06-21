@@ -12,7 +12,6 @@
     {"id": "lost",        "glyph": "❌","code": ":no",  "meaning": "lost / failed / negative",    "aliases": ["not found", "failed", "lost", "missing", "no"]},
 
     {"id": "begin",       "glyph": "▶", "code": ":beg", "meaning": "begin / start",               "aliases": ["kick off", "begin", "start", "initiate"]},
-    {"id": "transition",  "glyph": "→", "code": ":to",  "meaning": "transition / leads to / then","aliases": ["leads to", "results in", "transition", "then", "becomes", "to"]},
     {"id": "complete",    "glyph": "🏁","code": ":end", "meaning": "complete / finished",         "aliases": ["wrapped up", "finished", "complete", "end"]},
     {"id": "blocked",     "glyph": "⛔","code": ":blk", "meaning": "blocked / stuck",             "aliases": ["stuck on", "blocked", "stuck", "halted"]},
     {"id": "loop",        "glyph": "🔄","code": ":lop", "meaning": "loop / cycle / repeat",        "aliases": ["over and over", "cycle", "loop", "repeat", "iterate"]},

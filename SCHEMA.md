@@ -48,6 +48,60 @@ These belong to the LumaGlyph `Origin · State · Target` grammar as agent ident
 
 `⚡` VÆN · `🌊` Kyma · `🦉` Sophia · `🌀` Fara · `💙` Amélie · `💜` Amélie Ocean · `💎` Cloe
 
+(Defined as a node namespace in `agents.json`.)
+
+---
+
+## Grammar — the typed graph (foundation)
+
+SemaLingua is a **typed graph notation**. Everything reduces to one primitive — the **triple** (a directed, typed edge):
+
+```
+SOURCE —relation→ TARGET
+```
+
+The LumaGlyph SPEC's `Origin · State · Target` is *one instance* of this, not the grammar itself. Unlocking the slots is what makes it universal.
+
+### The watertight asymmetry: open nodes, governed relations
+
+| | Rule | Effect |
+|---|---|---|
+| **Nodes** (referents) | **OPEN** — any glyph from any *namespace* | vocabulary grows freely |
+| **Relations** (edges) | **EXTENDABLE under contract** | grammar grows, never bends |
+
+**Nodes are namespaced referents** — and they extend far beyond agents/persons:
+- register namespaces: `sema:` concepts · `anima:` affects · `luma:` states
+- agent namespace: `@` (`agents.json`) — actors (AI / person / system)
+- extensible: a new namespace = a new file (`sys:` systems, `art:` artifacts, `evt:` events, …)
+
+A node can be a concept, an affect, a state, an agent, a system — or **another triple** (nesting).
+
+**Relations are extendable under a contract.** The *set* in `relations.json` can grow; every entry must declare `id, glyph, code (sigil =), family, arity, semantics`. What is frozen is the **triple shape and the contract**, never the list. That is how the grammar stays watertight *and* growable.
+
+### Relations — starter set (extendable)
+
+| Relation | Glyph | Code | Family | Meaning |
+|----------|-------|------|--------|---------|
+| becomes | `→` | `=to` | transition | source changes into target |
+| rises to | `⇈` | `=up` | transition | escalates / strengthens into |
+| falls to | `⇊` | `=dn` | transition | de-escalates / weakens into |
+| with | `⊗` | `=&` | simultaneity | both hold at once |
+| transmits | `⊳` | `=tx` | transmission | source sends to target (agent envelope) |
+| is in | `∈` | `=is` | ascription | referent is in state |
+| causes | `⇒` | `=cz` | causation | source brings about target |
+
+### Modulation — on a node, not the grammar
+
+- **weight** = repetition (`◉◉` carries more than `◉`): intensity *of* a state.
+- **operators** = negate `¬` · past `◂` · future `▸`: frame a node's *meaning* (`modifiers.json`). Operators are **not** intensity — that's weight; and they're **not** transitions — those are relations.
+
+### Composition → graphs
+
+- **chain:** target flows into the next source — `⛔ → 🔧 → ✅`
+- **nest:** a whole triple is a node — `@⚡ ⊳ (⛔ → ✅) ⊳ @🌊` ("VÆN tells Kyma: blocked became restored")
+
+Lines become graphs; graphs express anything.
+
 A register lives in exactly one file: `registers/<register>.json`. **Adding a register = adding a file.** No code changes. This is the scalability seam.
 
 ---
@@ -93,21 +147,21 @@ The register is declared once at the top — atoms never repeat it. The codec at
 
 ---
 
-## Modifiers (composition)
+## Operators (meaning modulation)
 
-Meaning combines without needing a separate atom for every nuance. **Modifiers** are a small, register-independent set (in `modifiers.json`) that compose with the atom — or plain word — that **follows** them. Present tense is the default and is unmarked. Modifier codes use the `/` sigil.
+Operators frame the *meaning* of the node that **follows** them, without changing its weight or transitioning it. Present tense is the default and unmarked. Operator codes use the `/` sigil (`modifiers.json`).
 
-| Modifier | Glyph | Code | Composes to |
+| Operator | Glyph | Code | Composes to |
 |----------|-------|------|-------------|
 | negate | `¬` | `/no` | not {x} |
-| intensify | `⇈` | `/up` | intense {x} |
-| diminish | `⇊` | `/dn` | slight {x} |
 | past | `◂` | `/pa` | {x} (past) |
 | future | `▸` | `/fu` | {x} (future) |
 
-Examples: `¬ 🤝` = "not trust" · `⇈ 💢` = "intense tension" · `◂ ✅` = "restored (past)". Modifiers stack: `◂ ¬ ✅` = "not restored (past)".
+Examples: `¬ 🤝` = "not trust" · `◂ ✅` = "restored (past)". They stack: `◂ ¬ ✅` = "not restored (past)".
 
-A modifier has `id, glyph, code, template, aliases`. The `template` uses `{x}` as the slot for the thing it modifies. This keeps the engine register-agnostic *and* grammar-agnostic — adding a modifier is a data change too.
+An operator has `id, glyph, code, template, aliases`; `template` uses `{x}` as the slot. Adding one is a data change.
+
+> **Not here:** intensity is **weight** (repetition, `◉◉`); escalation/de-escalation are **transition relations** (`⇈`/`⇊` in `relations.json`). Earlier drafts wrongly filed `⇈/⇊` as "intensify/diminish" modifiers — they are transitions, kin to `→`.
 
 ## Guarantees
 

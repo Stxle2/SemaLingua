@@ -1,12 +1,11 @@
 {
-  "kind": "modifiers",
-  "version": "0.1",
-  "note": "Modifiers compose with the atom (or word) that FOLLOWS them. Present tense is the default and is unmarked. Modifier code sigil is '/'. This is how meaning combines without a separate atom per nuance — e.g. ¬ 🤝 = 'not trust', ⇈ 💢 = 'intense tension', ◂ ✅ = 'restored (past)'.",
+  "kind": "operators",
+  "version": "0.2",
+  "sigil": "/",
+  "note": "Operators frame the MEANING of the node that follows them; present tense is the default and unmarked. They are NOT intensity: escalation/de-escalation are transition relations (⇈/⇊ in relations.json), and intensity-of-a-state is weight (repetition, e.g. ◉◉). Operators compose and stack. (File name kept as modifiers.json for codec compatibility; the category is 'operators'.)",
   "modifiers": [
-    {"id": "negate",    "glyph": "¬", "code": "/no", "template": "not {x}",     "aliases": ["not", "no longer", "never", "without", "isn't", "aren't", "don't", "cannot"]},
-    {"id": "intensify", "glyph": "⇈", "code": "/up", "template": "intense {x}", "aliases": ["very", "deeply", "strongly", "extremely", "intensely"]},
-    {"id": "diminish",  "glyph": "⇊", "code": "/dn", "template": "slight {x}",  "aliases": ["slightly", "a bit", "somewhat", "mildly", "a little"]},
-    {"id": "past",      "glyph": "◂", "code": "/pa", "template": "{x} (past)",  "aliases": ["was", "were", "had", "previously", "earlier", "used to"]},
-    {"id": "future",    "glyph": "▸", "code": "/fu", "template": "{x} (future)","aliases": ["will", "going to", "soon", "later", "shall"]}
+    {"id": "negate", "glyph": "¬", "code": "/no", "template": "not {x}",      "aliases": ["not", "no longer", "never", "without", "isn't", "aren't", "don't", "cannot"]},
+    {"id": "past",   "glyph": "◂", "code": "/pa", "template": "{x} (past)",   "aliases": ["was", "were", "had", "previously", "earlier", "used to"]},
+    {"id": "future", "glyph": "▸", "code": "/fu", "template": "{x} (future)", "aliases": ["will", "going to", "soon", "later", "shall"]}
   ]
 }

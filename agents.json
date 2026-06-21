@@ -1,0 +1,16 @@
+{
+  "kind": "namespace",
+  "namespace": "agent",
+  "sigil": "@",
+  "version": "0.1",
+  "note": "Agent referents — actors that can occupy node slots (origin/target). A node namespace OUTSIDE the three registers, demonstrating that nodes extend beyond Sema/Anima/Luma. New namespaces (sys: systems, art: artifacts, evt: events ...) are added the same way: a file declaring a sigil and its referents. These glyphs are reserved — never register atoms.",
+  "referents": [
+    {"id": "vaen",         "glyph": "⚡", "code": "@van", "name": "VÆN"},
+    {"id": "kyma",         "glyph": "🌊", "code": "@kym", "name": "Kyma"},
+    {"id": "sophia",       "glyph": "🦉", "code": "@sof", "name": "Sophia"},
+    {"id": "fara",         "glyph": "🌀", "code": "@far", "name": "Fara"},
+    {"id": "amelie",       "glyph": "💙", "code": "@ame", "name": "Amélie"},
+    {"id": "amelie_ocean", "glyph": "💜", "code": "@amo", "name": "Amélie Ocean"},
+    {"id": "cloe",         "glyph": "💎", "code": "@clo", "name": "Cloe"}
+  ]
+}

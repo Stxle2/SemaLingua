@@ -1,0 +1,16 @@
+{
+  "kind": "relations",
+  "version": "0.1",
+  "sigil": "=",
+  "extendable": true,
+  "contract": "A relation is a typed edge: SOURCE <relation> TARGET. Every relation MUST declare: id, glyph, code (sigil '='), family, arity, semantics. The set is open — new relations are admitted by adding an entry that satisfies this contract. What is frozen is the triple shape and this contract, NOT the list. That is what stays watertight while the grammar grows.",
+  "relations": [
+    {"id": "becomes",   "family": "transition",   "glyph": "→", "code": "=to", "arity": "binary", "semantics": "source changes into target (lateral transition)"},
+    {"id": "rises_to",  "family": "transition",   "glyph": "⇈", "code": "=up", "arity": "binary", "semantics": "source escalates / strengthens into target"},
+    {"id": "falls_to",  "family": "transition",   "glyph": "⇊", "code": "=dn", "arity": "binary", "semantics": "source de-escalates / weakens into target"},
+    {"id": "with",      "family": "simultaneity", "glyph": "⊗", "code": "=&",  "arity": "binary", "semantics": "source and target hold at once, neither consuming the other (tensor)"},
+    {"id": "transmits", "family": "transmission", "glyph": "⊳", "code": "=tx", "arity": "binary", "semantics": "source sends the expression to target (the agent->agent envelope)"},
+    {"id": "is_in",     "family": "ascription",   "glyph": "∈", "code": "=is", "arity": "binary", "semantics": "source (a referent) is in state target"},
+    {"id": "causes",    "family": "causation",    "glyph": "⇒", "code": "=cz", "arity": "binary", "semantics": "source brings about target"}
+  ]
+}
