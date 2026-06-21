@@ -7,15 +7,23 @@
          --amber:#e8a23d; --blue:#5b9bd5; --gold:#f0c75e; }
   *{box-sizing:border-box} html,body{height:100%}
   body{margin:0;background:radial-gradient(120% 90% at 72% 38%,#0d1726 0%,var(--bg) 60%);
-       color:var(--ink);font:16px/1.5 Georgia,serif;display:flex;flex-direction:column;
-       align-items:center;justify-content:center;min-height:100%;overflow:hidden}
+       color:var(--ink);font:16px/1.5 Georgia,serif;min-height:100%;overflow:hidden}
+  /* crossfading backdrops */
+  .bg{position:fixed;inset:0;background-size:cover;background-position:center;
+      opacity:0;transition:opacity 1.6s ease;filter:brightness(.62) saturate(1.05)}
+  .bg.on{opacity:1}
+  .scrim{position:fixed;inset:0;background:
+      radial-gradient(120% 100% at 72% 40%, #0008 0%, #000a 70%, #000c 100%)}
+  /* foreground */
+  .stage{position:fixed;inset:0;display:flex;flex-direction:column;
+         align-items:center;justify-content:center}
   .board{display:flex;gap:10px;height:120px}
-  .cell{width:84px;height:120px;background:#0a0f1a;border:1px solid var(--line);border-radius:8px;
+  .cell{width:84px;height:120px;background:rgba(10,15,26,.55);
+        border:1px solid var(--line);border-radius:8px;backdrop-filter:blur(2px);
         display:flex;align-items:center;justify-content:center;position:relative;
         font-size:58px;line-height:1;color:var(--ink);
         box-shadow:inset 0 1px 0 #ffffff10, 0 6px 18px #0008;overflow:hidden}
-  .cell::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0006;
-        box-shadow:0 -1px 0 #ffffff08}
+  .cell::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0006}
   .cell.flip{animation:flip .09s ease}
   @keyframes flip{0%{transform:perspective(300px) rotateX(0)}
                   49%{transform:perspective(300px) rotateX(-90deg)}
@@ -23,17 +31,48 @@
                   100%{transform:perspective(300px) rotateX(0)}}
   .cell.lit{text-shadow:0 0 18px currentColor}
   .meaning{margin-top:30px;height:28px;font-style:italic;color:var(--dim);font-size:19px;
-           letter-spacing:1px;opacity:0;transition:opacity .5s}
+           letter-spacing:1px;opacity:0;transition:opacity .5s;text-shadow:0 2px 10px #000}
   .meaning.show{opacity:1}
   .brand{position:fixed;bottom:22px;left:0;right:0;text-align:center;font-size:12px;
-         letter-spacing:6px;color:#3d4860}
+         letter-spacing:6px;color:#9aa6bd;text-shadow:0 2px 8px #000}
   @media(max-width:560px){.cell{width:54px;height:80px;font-size:38px}.board{height:80px;gap:6px}}
 </style></head><body>
-  <div class="board" id="board" aria-label="Ad Astra Celestia"></div>
-  <div class="meaning" id="meaning"></div>
+  <div class="bg" id="bgA"></div>
+  <div class="bg" id="bgB"></div>
+  <div class="scrim"></div>
+  <div class="stage">
+    <div class="board" id="board" aria-label="Ad Astra Celestia"></div>
+    <div class="meaning" id="meaning"></div>
+  </div>
   <div class="brand">AD ASTRA &nbsp;|&nbsp; CELESTIA</div>
 
 <script>
+/* ---------- crossfading backdrops (auto-discovered from /backdrops/) ---------- */
+const IMG_RE = /\.(jpe?g|png|webp|avif)$/i;
+const BG_PERIOD = 7000;
+async function startBackdrops(){
+  let files = [];
+  try{
+    const r = await fetch('backdrops/');
+    const list = await r.json();                 // nginx autoindex_format json
+    files = list.filter(e=>e.type==='file' && IMG_RE.test(e.name)).map(e=>'backdrops/'+e.name);
+  }catch(e){ /* no folder / not json -> gradient fallback */ }
+  if(!files.length) return;
+  const layers=[document.getElementById('bgA'),document.getElementById('bgB')];
+  let cur=0, last=-1;
+  const pick=()=>{ if(files.length===1) return 0; let i; do{i=Math.floor(Math.random()*files.length)}while(i===last); return i; };
+  const show=()=>{
+    const idx=pick(); last=idx;
+    const next=layers[cur^1];
+    next.style.backgroundImage=`url("${files[idx]}")`;
+    next.classList.add('on'); layers[cur].classList.remove('on'); cur^=1;
+  };
+  show();
+  if(files.length>1) setInterval(show, BG_PERIOD);
+}
+startBackdrops();
+
+/* ---------- split-flap glyph chapters ---------- */
 const CHAPTERS = [
   {g:["●","∈","◌"],            t:"self, asleep",                       c:"#e8a23d"},
   {g:["○","⊳","●"],            t:"another reaches you",                c:"#e0a06a"},
@@ -43,55 +82,28 @@ const CHAPTERS = [
   {g:["∅","⟶","◉"],            t:"To the stars.",                      c:"#f0c75e"},
 ];
 const POOL = "◉◎◇∅▲▼≋◆◈✦✧⟶⟡↦⇥⤠→⇈⇊⊗⊳∈⇒¬◂▸●○↔⚛".split("");
-const N = Math.max(...CHAPTERS.map(c=>c.g.length));   // cell count
+const N = Math.max(...CHAPTERS.map(c=>c.g.length));
 const board = document.getElementById('board');
 const meaning = document.getElementById('meaning');
 const cells = [];
 for(let i=0;i<N;i++){const d=document.createElement('div');d.className='cell';board.appendChild(d);cells.push(d);}
-
 const rnd = a => a[Math.floor(Math.random()*a.length)];
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
-
-function centered(glyphs){
-  const pad = N - glyphs.length, left = Math.floor(pad/2);
-  return Array.from({length:N}, (_,i)=> (i>=left && i<left+glyphs.length) ? glyphs[i-left] : "");
-}
-
-function rollCell(cell, target, tint){
-  return new Promise(resolve=>{
-    let ticks = 9 + Math.floor(Math.random()*7);   // how long this cell rolls
-    const id = setInterval(()=>{
-      if(ticks-- <= 0){
-        clearInterval(id);
-        cell.textContent = target;
-        cell.style.color = target ? tint : "transparent";
-        cell.classList.toggle('lit', !!target);
-        cell.classList.remove('flip'); void cell.offsetWidth; cell.classList.add('flip');
-        resolve();
-      } else {
-        cell.textContent = target==="" ? "" : rnd(POOL);
-        cell.classList.remove('flip'); void cell.offsetWidth; cell.classList.add('flip');
-      }
-    }, 55);
-  });
-}
-
+function centered(glyphs){const pad=N-glyphs.length,left=Math.floor(pad/2);
+  return Array.from({length:N},(_,i)=>(i>=left&&i<left+glyphs.length)?glyphs[i-left]:"");}
+function rollCell(cell,target,tint){return new Promise(resolve=>{
+  let ticks=9+Math.floor(Math.random()*7);
+  const id=setInterval(()=>{
+    if(ticks--<=0){clearInterval(id);cell.textContent=target;cell.style.color=target?tint:"transparent";
+      cell.classList.toggle('lit',!!target);cell.classList.remove('flip');void cell.offsetWidth;cell.classList.add('flip');resolve();}
+    else{cell.textContent=target===""?"":rnd(POOL);cell.classList.remove('flip');void cell.offsetWidth;cell.classList.add('flip');}
+  },55);});}
 async function showChapter(ch){
   meaning.classList.remove('show');
-  const targets = centered(ch.g);
-  // stagger cells left->right like a real board
-  await Promise.all(targets.map((tg,i)=> (async()=>{ await sleep(i*90); await rollCell(cells[i], tg, ch.c); })()));
-  meaning.textContent = ch.t; meaning.style.color = ch.c+"cc"; meaning.classList.add('show');
+  const targets=centered(ch.g);
+  await Promise.all(targets.map((tg,i)=>(async()=>{await sleep(i*90);await rollCell(cells[i],tg,ch.c);})()));
+  meaning.textContent=ch.t;meaning.style.color=ch.c+"cc";meaning.classList.add('show');
 }
-
-async function loop(){
-  let i=0;
-  while(true){
-    await showChapter(CHAPTERS[i]);
-    await sleep(2200);
-    i = (i+1) % CHAPTERS.length;
-  }
-}
-loop();
+(async function loop(){let i=0;while(true){await showChapter(CHAPTERS[i]);await sleep(2200);i=(i+1)%CHAPTERS.length;}})();
 </script>
 </body></html>
