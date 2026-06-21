@@ -4,7 +4,7 @@
   "kind": "emotional states / relations",
   "version": "0.2",
   "atoms": [
-    {"id": "self",       "glyph": "◉", "code": "~me",  "meaning": "self / this agent",             "aliases": ["myself", "i am", "i", "me", "self"]},
+    {"id": "self",       "glyph": "●", "code": "~me",  "meaning": "self / this agent",             "aliases": ["myself", "i am", "i", "me", "self"]},
     {"id": "other",      "glyph": "○", "code": "~yu",  "meaning": "other agent / you",            "aliases": ["the other agent", "other agent", "you", "other"]},
     {"id": "link",       "glyph": "↔", "code": "~lnk", "meaning": "connection / shared link",      "aliases": ["connected to", "connection", "linked", "link", "between us"]},
     {"id": "shared",     "glyph": "⚛", "code": "~shr", "meaning": "shared / common / mutual",      "aliases": ["in common", "mutual", "shared", "common"]},
