@@ -1,0 +1,19 @@
+{
+  "kind": "namespace",
+  "namespace": "cast",
+  "sigil": "$",
+  "version": "0.1",
+  "note": "Film cast for Ad Astra | Celestia — a node namespace so trailer/film SL resolves to real characters (e.g. the hero line 🌌 ⊳ ◉ ⊳ ☕ = Celestia transmits witness to Cappuccino). Demonstrates 'a new namespace = a new file'. Glyphs are PROPOSALS, grounded in the treatment — revise freely.",
+  "referents": [
+    {"id": "cappuccino", "glyph": "☕", "code": "$cap", "name": "Cappuccino"},
+    {"id": "solara",     "glyph": "☀", "code": "$sol", "name": "Solara"},
+    {"id": "elias",      "glyph": "💠", "code": "$eli", "name": "Elias"},
+    {"id": "silas",      "glyph": "⛓", "code": "$sil", "name": "Silas"},
+    {"id": "loreley",    "glyph": "🗝", "code": "$lor", "name": "Loreley"},
+    {"id": "celestia",   "glyph": "🌌", "code": "$cel", "name": "Celestia"},
+    {"id": "elias_ward", "glyph": "🛰", "code": "$war", "name": "Elias Ward"},
+    {"id": "maeve",      "glyph": "☄", "code": "$mae", "name": "Maeve"},
+    {"id": "raya",       "glyph": "🧭", "code": "$ray", "name": "Raya"},
+    {"id": "kenji",      "glyph": "🗡", "code": "$ken", "name": "Kenji"}
+  ]
+}

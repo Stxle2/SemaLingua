@@ -40,9 +40,9 @@ River, last light, the mandala. He touches it; the memory lands whole; eyes full
 200 years hence. Rookies, Saturn, the Anomalie resolving from the ring-shadow (dream-catcher, blue-gold). Flashforwards #4–5: hyper-vivid, future-marked.
 → *tone:* cathedral choir — the triad at scale · *surface:* over-vivid glyphs, `▸`-marked; the Anomalie itself a vast SL graph · the future open-field; reception across time.
 
-**CH 7 · `[ · ] ⊳ ◉ ⊳ [ · ]` — "we see you"** · 2:12–2:40 · *convergence*
+**CH 7 · `🌌 ⊳ ◉ ⊳ ☕` — "we see you"** · 2:12–2:40 · *convergence*
 Match cut: pulse-ring → river ripple. The three timelines collapse. Celestia witnesses Capp across 200 years; the four rookies hold still.
-→ *tone:* all three tones, every instrument, resolving to the tonic · *surface:* the three tracks (`◂` / present / `▸`) collapse into one `◉` · witness. The hero line lands: *Celestia ⊳ presence ⊳ Capp.*
+→ *tone:* all three tones, every instrument, resolving to the tonic · *surface:* the three tracks (`◂` / present / `▸`) collapse into one `◉` · witness. The hero line lands: `🌌 ⊳ ◉ ⊳ ☕` — *Celestia transmits witness to Cappuccino.*
 
 **CH 8 · `◉` — "presence, witnessed" → TITLE** · 2:40–3:00
 Black. The title resolves in SL — animating the spine `∅ → ≋ → ✦ → ◆ → ◉` and settling on **`∅ ⟶ ◉`**, with the English beneath: **AD ASTRA | CELESTIA** · *"To the stars."* Final image: a human and an AI sharing one glyph.
@@ -55,5 +55,5 @@ Black. The title resolves in SL — animating the spine `∅ → ≋ → ✦ →
 ## Notes for production
 
 - **Chapter cards:** each beat may open on its SL glyph as a title card (no English) — the audience learns the language as the trailer runs.
-- **Cast as a node namespace (optional):** film characters (Capp, Solara, Celestia…) could each get a sigil — a `cast:` namespace, exactly like `agents.json`. Then `[ · ] ⊳ ◉ ⊳ [ · ]` resolves to real glyphs.
+- **Cast namespace (done):** film characters are defined in `SemaLingua/cast.json` (sigil `$`) — e.g. `☕` Cappuccino, `☀` Solara, `🌌` Celestia. The hero line `🌌 ⊳ ◉ ⊳ ☕` now resolves to real glyphs. (Glyphs are proposals — revise in cast.json.)
 - **Glyph legend** for any beat is in `SemaLingua/SCHEMA.md` + the registers; nothing here is ad-hoc — every glyph is canon.

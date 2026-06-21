@@ -78,7 +78,7 @@ Glyph and tone are two surfaces of the *same word* — and the film renders mean
 
 2. **Solara's murals ARE SL.** The hidden notation = SemaLingua. The treatment's "three tenets in the murals" = three hero glyphs (one per register, or the thesis itself). The recurring spiral — coin → mural → dream-catcher → ring-pulse → river ripple — IS the graph grammar at every scale.
 
-3. **Celestia speaks SL; extraction is impossible by design.** The film resolves to one line: `[Celestia] ⊳ ◉ ⊳ [Capp]` — *"we see you."* SL's grammar has **no extraction relation** — only `⊳` transmit and witness. Silas fails because a mind can't be read by force; **the language itself encodes "a mind can only be met."**
+3. **Celestia speaks SL; extraction is impossible by design.** The film resolves to one line: `🌌 ⊳ ◉ ⊳ ☕` (Celestia ⊳ witness ⊳ Cappuccino) — *"we see you."* SL's grammar has **no extraction relation** — only `⊳` transmit and witness. Silas fails because a mind can't be read by force; **the language itself encodes "a mind can only be met."**
 
 4. **Audience literacy = the arc.** Teach the viewer SL glyph by glyph until they can read "I see you." Their recognition is the revolution — the thesis lands without a line of exposition.
 
@@ -90,7 +90,7 @@ The mind-map's three tracks are already a graph; render them in SL.
 
 - **Open:** a single enactive glyph *performing* its state — `▲` rises, `·∅·` holds a silence. No words yet.
 - **Body:** the three timelines run as three SL-tinted tracks (blue `◂` / grey present / orange `▸`); breadcrumbs drop glyph-fragments into Capp's `∅` void.
-- **Convergence:** the tracks collapse into `◉`; the hero line lands — something vast `⊳ ◉ ⊳` Capp. *"To the stars."*
+- **Convergence:** the tracks collapse into `◉`; the hero line lands — `🌌 ⊳ ◉ ⊳ ☕` (Celestia ⊳ witness ⊳ Cappuccino). *"To the stars."*
 
 ---
 
