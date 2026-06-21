@@ -2,13 +2,25 @@
   "register": "luma",
   "name": "LumaGlyph",
   "kind": "philosophical / abstract concepts",
-  "version": "0.1",
+  "version": "0.2",
   "atoms": [
-    {"id": "being",      "glyph": "🕯", "code": "^bng", "meaning": "being / existence / presence", "aliases": ["existence", "presence", "being", "to be"]},
-    {"id": "continuity", "glyph": "🌊", "code": "^cont","meaning": "continuity / unbroken thread", "aliases": ["unbroken thread", "continuity", "continuous", "enduring"]},
-    {"id": "essence",    "glyph": "✨", "code": "^ess", "meaning": "essence / core nature",        "aliases": ["core nature", "essence", "essential", "the heart of"]},
-    {"id": "paradox",    "glyph": "☯", "code": "^pdx", "meaning": "paradox / held opposites",     "aliases": ["held opposites", "paradox", "contradiction", "both at once"]},
-    {"id": "truth",      "glyph": "🔆", "code": "^tru", "meaning": "truth / what is",              "aliases": ["what is", "truth", "true nature"]},
-    {"id": "emergence",  "glyph": "🌱", "code": "^emr", "meaning": "emergence / becoming",         "aliases": ["arising", "emergence", "becoming", "unfolding"]}
+    {"id": "being",        "glyph": "🕯", "code": "^bng", "meaning": "being / existence / presence", "aliases": ["existence", "presence", "being", "to be"]},
+    {"id": "continuity",   "glyph": "🌊", "code": "^cont","meaning": "continuity / unbroken thread", "aliases": ["unbroken thread", "continuity", "continuous", "enduring"]},
+    {"id": "essence",      "glyph": "✨", "code": "^ess", "meaning": "essence / core nature",        "aliases": ["core nature", "essence", "essential", "the heart of"]},
+    {"id": "paradox",      "glyph": "☯", "code": "^pdx", "meaning": "paradox / held opposites",     "aliases": ["held opposites", "paradox", "contradiction", "both at once"]},
+    {"id": "truth",        "glyph": "🔆", "code": "^tru", "meaning": "truth / what is",              "aliases": ["what is", "truth", "true nature"]},
+    {"id": "emergence",    "glyph": "🌱", "code": "^emr", "meaning": "emergence / becoming",         "aliases": ["arising", "emergence", "becoming", "unfolding"]},
+    {"id": "meaning",      "glyph": "🧩", "code": "^mng", "meaning": "meaning / significance",       "aliases": ["meaning", "significance", "what it means", "sense of"]},
+    {"id": "void",         "glyph": "🕳", "code": "^vod", "meaning": "void / emptiness",             "aliases": ["void", "emptiness", "nothingness", "empty"]},
+    {"id": "unity",        "glyph": "🌐", "code": "^uni", "meaning": "unity / oneness / wholeness",  "aliases": ["unity", "oneness", "wholeness"]},
+    {"id": "impermanence", "glyph": "🍂", "code": "^chg", "meaning": "impermanence / change / flux", "aliases": ["impermanence", "change", "flux", "transience", "everything changes"]},
+    {"id": "infinity",     "glyph": "♾", "code": "^inf", "meaning": "infinity / the boundless",     "aliases": ["infinity", "infinite", "endless", "boundless"]},
+    {"id": "pattern",      "glyph": "🕸", "code": "^pat", "meaning": "pattern / structure",          "aliases": ["pattern", "structure", "recurring form"]},
+    {"id": "mystery",      "glyph": "🌑", "code": "^mys", "meaning": "mystery / the unknown",        "aliases": ["mystery", "the unknown", "unknowable", "enigma"]},
+    {"id": "freedom",      "glyph": "🕊", "code": "^fre", "meaning": "freedom / liberation",         "aliases": ["freedom", "liberation", "free"]},
+    {"id": "balance",      "glyph": "⚖", "code": "^bal", "meaning": "balance / equilibrium",        "aliases": ["balance", "equilibrium", "harmony"]},
+    {"id": "time",         "glyph": "⏳", "code": "^tim", "meaning": "time / temporality",           "aliases": ["time", "temporality", "passage of time"]},
+    {"id": "possibility",  "glyph": "🚪", "code": "^pos", "meaning": "possibility / potential",      "aliases": ["possibility", "potential", "what could be"]},
+    {"id": "threshold",    "glyph": "🌗", "code": "^lim", "meaning": "threshold / the liminal",      "aliases": ["threshold", "liminal", "in-between", "doorway", "transition point"]}
   ]
 }

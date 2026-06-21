@@ -63,6 +63,22 @@ The register is declared once at the top — atoms never repeat it. The codec at
 
 ---
 
+## Modifiers (composition)
+
+Meaning combines without needing a separate atom for every nuance. **Modifiers** are a small, register-independent set (in `modifiers.json`) that compose with the atom — or plain word — that **follows** them. Present tense is the default and is unmarked. Modifier codes use the `/` sigil.
+
+| Modifier | Glyph | Code | Composes to |
+|----------|-------|------|-------------|
+| negate | `¬` | `/no` | not {x} |
+| intensify | `⇈` | `/up` | intense {x} |
+| diminish | `⇊` | `/dn` | slight {x} |
+| past | `◂` | `/pa` | {x} (past) |
+| future | `▸` | `/fu` | {x} (future) |
+
+Examples: `¬ 🤝` = "not trust" · `⇈ 💢` = "intense tension" · `◂ ✅` = "restored (past)". Modifiers stack: `◂ ¬ ✅` = "not restored (past)".
+
+A modifier has `id, glyph, code, template, aliases`. The `template` uses `{x}` as the slot for the thing it modifies. This keeps the engine register-agnostic *and* grammar-agnostic — adding a modifier is a data change too.
+
 ## Guarantees
 
 1. **Meaning-lossless, syntax-lossy** — the decoder recovers meaning, not your wording.

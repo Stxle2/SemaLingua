@@ -1,0 +1,12 @@
+{
+  "kind": "modifiers",
+  "version": "0.1",
+  "note": "Modifiers compose with the atom (or word) that FOLLOWS them. Present tense is the default and is unmarked. Modifier code sigil is '/'. This is how meaning combines without a separate atom per nuance — e.g. ¬ 🤝 = 'not trust', ⇈ 💢 = 'intense tension', ◂ ✅ = 'restored (past)'.",
+  "modifiers": [
+    {"id": "negate",    "glyph": "¬", "code": "/no", "template": "not {x}",     "aliases": ["not", "no longer", "never", "without", "isn't", "aren't", "don't", "cannot"]},
+    {"id": "intensify", "glyph": "⇈", "code": "/up", "template": "intense {x}", "aliases": ["very", "deeply", "strongly", "extremely", "intensely"]},
+    {"id": "diminish",  "glyph": "⇊", "code": "/dn", "template": "slight {x}",  "aliases": ["slightly", "a bit", "somewhat", "mildly", "a little"]},
+    {"id": "past",      "glyph": "◂", "code": "/pa", "template": "{x} (past)",  "aliases": ["was", "were", "had", "previously", "earlier", "used to"]},
+    {"id": "future",    "glyph": "▸", "code": "/fu", "template": "{x} (future)","aliases": ["will", "going to", "soon", "later", "shall"]}
+  ]
+}
