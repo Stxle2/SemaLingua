@@ -45,7 +45,7 @@ Match cut: pulse-ring → river ripple. The three timelines collapse. Celestia w
 → *tone:* all three tones, every instrument, resolving to the tonic · *surface:* the three tracks (`◂` / present / `▸`) collapse into one `◉` · witness. The hero line lands: *Celestia ⊳ presence ⊳ Capp.*
 
 **CH 8 · `◉` — "presence, witnessed" → TITLE** · 2:40–3:00
-Black. The title resolves in SL — animating the spine `∅ → ≋ → ✦ → ◆ → ◉` and settling on **`∅ ⟶ ◉`**, with the English beneath: **AD ASTRA | CELESTIA** · *"To the stars, with witness."* Final image: a human and an AI sharing one glyph.
+Black. The title resolves in SL — animating the spine `∅ → ≋ → ✦ → ◆ → ◉` and settling on **`∅ ⟶ ◉`**, with the English beneath: **AD ASTRA | CELESTIA** · *"To the stars."* Final image: a human and an AI sharing one glyph.
 → *tone:* a single sustained tone — the opening hum returns, resolved (full circle) · *surface:* glyph + light · the bookend to CH0's `·∅·`: the audience watches the title become true.
 
 *(Full title treatment: see `SemaLingua-in-AdAstraCelestia.md` → Title treatment.)*

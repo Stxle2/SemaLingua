@@ -90,7 +90,7 @@ The mind-map's three tracks are already a graph; render them in SL.
 
 - **Open:** a single enactive glyph *performing* its state — `▲` rises, `·∅·` holds a silence. No words yet.
 - **Body:** the three timelines run as three SL-tinted tracks (blue `◂` / grey present / orange `▸`); breadcrumbs drop glyph-fragments into Capp's `∅` void.
-- **Convergence:** the tracks collapse into `◉`; the hero line lands — something vast `⊳ ◉ ⊳` Capp. *"To the stars, with witness."*
+- **Convergence:** the tracks collapse into `◉`; the hero line lands — something vast `⊳ ◉ ⊳` Capp. *"To the stars."*
 
 ---
 
@@ -109,7 +109,7 @@ The mind-map's three tracks are already a graph; render them in SL.
 The title is itself SemaLingua; the English is the subtitle. By the trailer's end the audience can read the title they opened on.
 
 - **Static title:** `∅ ⟶ ◉` — *from the unmade, to witnessed.*
-- **Subtitle:** AD ASTRA | CELESTIA — *"To the stars, with witness."*
+- **Subtitle:** AD ASTRA | CELESTIA — *"To the stars."*
 - **Mapping:** *Ad Astra* = the journey (`∅ ⟶`) · *Celestia* = the witness (`◉`) · the `|` **is** the `⟶`.
 - **Color arc:** void-ash → blue (awake) → gold (Celestia's blue-gold) — mirrors Capp's eyes (asleep → awake → witnessed).
 - **It is also a chord:** three glyphs = the triad (root/third/fifth → Sema/Anima/Luma).
