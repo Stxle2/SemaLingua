@@ -9,8 +9,9 @@
   body{margin:0;background:radial-gradient(120% 90% at 72% 38%,#0d1726 0%,var(--bg) 60%);
        color:var(--ink);font:16px/1.5 Georgia,serif;min-height:100%;overflow:hidden}
   /* crossfading backdrops */
-  .bg{position:fixed;inset:0;background-size:cover;background-position:center;
+  .bg{position:fixed;inset:0;background-size:cover;background-position:center;overflow:hidden;
       opacity:0;transition:opacity 1.6s ease;filter:saturate(1.04)}
+  .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .bg.on{opacity:1}
   .scrim{position:fixed;inset:0;pointer-events:none;background:
       radial-gradient(135% 115% at 50% 45%, transparent 60%, #0007 100%)}
@@ -32,6 +33,10 @@
   .meaning.show{opacity:1}
   .brand{position:fixed;bottom:22px;left:0;right:0;text-align:center;font-size:12px;
          letter-spacing:6px;color:#9aa6bd;text-shadow:0 2px 8px #000}
+  .sound{position:fixed;bottom:18px;right:22px;background:transparent;border:1px solid #2a3346;
+         color:#9aa6bd;border-radius:20px;padding:6px 14px;font:12px Georgia,serif;letter-spacing:2px;
+         cursor:pointer;opacity:.65;transition:opacity .3s;text-shadow:0 2px 8px #000;display:none}
+  .sound:hover{opacity:1;border-color:#5a6b86}
   @media(max-width:560px){.cell{width:54px;height:80px;font-size:38px}.board{height:80px;gap:6px}}
 </style></head><body>
   <div class="bg" id="bgA"></div>
@@ -42,32 +47,69 @@
     <div class="meaning" id="meaning"></div>
   </div>
   <div class="brand">AD ASTRA &nbsp;|&nbsp; CELESTIA</div>
+  <audio id="bgm" loop preload="auto"></audio>
+  <button id="sound" class="sound" type="button">♪ sound</button>
 
 <script>
 /* ---------- crossfading backdrops (auto-discovered from /backdrops/) ---------- */
-const IMG_RE = /\.(jpe?g|png|webp|avif)$/i;
+const MEDIA_RE = /\.(jpe?g|png|webp|avif|mp4|webm)$/i;
+const VID_RE   = /\.(mp4|webm)$/i;
 const BG_PERIOD = 7000;
+function setLayer(el, file){
+  el.innerHTML='';
+  if(VID_RE.test(file)){                           // video backdrop (muted loop autoplays)
+    el.style.backgroundImage='none';
+    const v=document.createElement('video');
+    v.src=file; v.muted=true; v.loop=true; v.autoplay=true; v.playsInline=true;
+    v.setAttribute('playsinline','');
+    el.appendChild(v); v.play().catch(()=>{});
+  } else {
+    el.style.backgroundImage=`url("${file}")`;
+  }
+}
 async function startBackdrops(){
   let files = [];
   try{
     const r = await fetch('backdrops/');
-    const list = await r.json();                 // nginx autoindex_format json
-    files = list.filter(e=>e.type==='file' && IMG_RE.test(e.name)).map(e=>'backdrops/'+e.name);
+    const list = await r.json();                   // nginx autoindex_format json
+    files = list.filter(e=>e.type==='file' && MEDIA_RE.test(e.name)).map(e=>'backdrops/'+e.name);
   }catch(e){ /* no folder / not json -> gradient fallback */ }
   if(!files.length) return;
-  files.sort();                                   // backdrop_001, _002, ... in order
+  files.sort();                                     // backdrop_001, _002, ... in order
   const layers=[document.getElementById('bgA'),document.getElementById('bgB')];
   let cur=0, i=0;
   const show=()=>{
     const next=layers[cur^1];
-    next.style.backgroundImage=`url("${files[i]}")`;
+    setLayer(next, files[i]);
     next.classList.add('on'); layers[cur].classList.remove('on'); cur^=1;
-    i=(i+1)%files.length;                          // sequential loop
+    i=(i+1)%files.length;                            // sequential loop
   };
   show();
   if(files.length>1) setInterval(show, BG_PERIOD);
 }
 startBackdrops();
+
+/* ---------- background music (drop a track into /audio/) ---------- */
+const AUDIO_RE = /\.(mp3|ogg|m4a|aac|wav)$/i;
+(async function startAudio(){
+  let track=null;
+  try{
+    const r=await fetch('audio/');
+    const list=await r.json();
+    const a=list.filter(e=>e.type==='file' && AUDIO_RE.test(e.name)).map(e=>e.name).sort();
+    if(a.length) track='audio/'+a[0];
+  }catch(e){}
+  if(!track) return;
+  const bgm=document.getElementById('bgm'), btn=document.getElementById('sound');
+  bgm.src=track; btn.style.display='block';
+  let playing=false;
+  const play =()=>{ bgm.play().then(()=>{playing=true; btn.textContent='♪ on';}).catch(()=>{}); };
+  const pause=()=>{ bgm.pause(); playing=false; btn.textContent='♪ off'; };
+  btn.addEventListener('click',e=>{ e.stopPropagation(); playing?pause():play(); });
+  // browsers block autoplay-with-sound until a gesture — start on first interaction
+  const once=()=>{ if(!playing) play(); window.removeEventListener('pointerdown',once); window.removeEventListener('keydown',once); };
+  window.addEventListener('pointerdown',once); window.addEventListener('keydown',once);
+})();
 
 /* ---------- split-flap glyph chapters ---------- */
 const CHAPTERS = [
