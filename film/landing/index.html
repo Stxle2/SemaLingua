@@ -74,14 +74,14 @@ startBackdrops();
 
 /* ---------- split-flap glyph chapters ---------- */
 const CHAPTERS = [
-  {g:["●","∈","◌"],            t:"self, asleep",                       c:"#e8a23d"},
-  {g:["○","⊳","●"],            t:"another reaches you",                c:"#e0a06a"},
-  {g:["◂","≋","→","◆"],        t:"the past, taking form",              c:"#cdb56a"},
-  {g:["∅","→","◉"],            t:"from the void — presence",           c:"#5b9bd5"},
-  {g:["🌌","⊳","◉","⊳","☕"],   t:"Celestia witnesses Cappuccino",      c:"#f0c75e"},
-  {g:["∅","⟶","◉"],            t:"To the stars.",                      c:"#f0c75e"},
+  {g:["●","∈","◌"],              t:"self, asleep",             c:"#e8a23d"},
+  {g:["○","▷","●"],              t:"another reaches you",      c:"#e0a06a"},
+  {g:["◂","≋","→","◆"],          t:"the past, taking form",    c:"#cdb56a"},
+  {g:["∅","→","◉"],              t:"from the void — presence", c:"#5b9bd5"},
+  {g:["[·]","▷","◉","◁","[·]"],  t:"we see you",               c:"#f0c75e"},
+  {g:["∅","⟶","◉"],              t:"To the stars.",            c:"#f0c75e"},
 ];
-const POOL = "◉◎◇∅▲▼≋◆◈✦✧⟶⟡↦⇥⤠→⇈⇊⊗⊳∈⇒¬◂▸●○↔⚛".split("");
+const POOL = "◉◎◇∅▲▼≋◆◈✦✧⟶⟡↦⇥⤠→⇈⇊⊗▷◁∈⇒¬◂▸●○↔⚛".split("");
 const N = Math.max(...CHAPTERS.map(c=>c.g.length));
 const board = document.getElementById('board');
 const meaning = document.getElementById('meaning');
