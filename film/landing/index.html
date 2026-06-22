@@ -35,10 +35,20 @@
   .meaning.show{opacity:1}
   .brand{position:fixed;bottom:22px;left:0;right:0;text-align:center;font-size:12px;
          letter-spacing:6px;color:#9aa6bd;text-shadow:0 2px 8px #000}
-  .sound{position:fixed;bottom:18px;right:22px;background:transparent;border:1px solid #2a3346;
-         color:#9aa6bd;border-radius:20px;padding:6px 14px;font:12px Georgia,serif;letter-spacing:2px;
-         cursor:pointer;opacity:.65;transition:opacity .3s;text-shadow:0 2px 8px #000;display:none}
-  .sound:hover{opacity:1;border-color:#5a6b86}
+  .sound{position:fixed;top:18px;right:18px;width:46px;height:46px;border-radius:50%;z-index:10;
+         display:none;align-items:center;justify-content:center;cursor:pointer;
+         background:rgba(10,15,26,.5);border:1px solid #2a3346;color:#cdd5e3;
+         -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+         transition:color .3s,border-color .3s,transform .15s}
+  .sound.show{display:flex}
+  .sound:hover{transform:scale(1.08);border-color:#f0c75e;color:#f0c75e}
+  .sound .waves{display:none}
+  .sound.on{color:#f0c75e;border-color:#f0c75e}
+  .sound.on .waves{display:block}
+  .sound.on .mute-slash{display:none}
+  .sound.attract::after{content:"";position:absolute;inset:-2px;border-radius:50%;
+         border:2px solid #f0c75e;animation:ring 1.7s ease-out infinite;pointer-events:none}
+  @keyframes ring{0%{transform:scale(1);opacity:.6}100%{transform:scale(2);opacity:0}}
   @media(max-width:560px){.cell{width:54px;height:80px;font-size:38px}.board{height:80px;gap:6px}}
 </style></head><body>
   <div class="bg" id="bgA"></div>
@@ -50,7 +60,15 @@
   </div>
   <div class="brand">AD ASTRA &nbsp;|&nbsp; CELESTIA</div>
   <audio id="bgm" loop preload="auto"></audio>
-  <button id="sound" class="sound" type="button">♪ sound</button>
+  <button id="sound" class="sound" type="button" aria-label="toggle sound" title="sound on / off">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+         stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9h3l4-3v12l-4-3H4z" fill="currentColor" stroke="none"/>
+      <g class="waves"><path d="M15 9a4 4 0 0 1 0 6"/><path d="M17.5 6.5a8 8 0 0 1 0 11"/></g>
+      <line class="mute-slash" x1="14.5" y1="9.5" x2="19.5" y2="14.5"/>
+      <line class="mute-slash" x1="19.5" y1="9.5" x2="14.5" y2="14.5"/>
+    </svg>
+  </button>
 
 <script>
 /* ---------- crossfading backdrops (auto-discovered from /backdrops/) ---------- */
@@ -160,15 +178,14 @@ const AUDIO_RE = /\.(mp3|ogg|m4a|aac|wav)$/i;
   }catch(e){}
   if(!track) return;
   const bgm=document.getElementById('bgm'), btn=document.getElementById('sound');
-  bgm.src=track; btn.style.display='block';
+  bgm.src=track;
+  btn.classList.add('show','attract');             // visible + pulsing "click me" ring
   let playing=false;
-  const play =()=>{ bgm.play().then(()=>{playing=true; btn.textContent='♪ on';}).catch(()=>{}); };
-  const pause=()=>{ bgm.pause(); playing=false; btn.textContent='♪ off'; };
+  const play =()=>bgm.play().then(()=>{ playing=true; btn.classList.add('on'); btn.classList.remove('attract'); }).catch(()=>{});
+  const pause=()=>{ bgm.pause(); playing=false; btn.classList.remove('on'); };
   btn.addEventListener('click',e=>{ e.stopPropagation(); playing?pause():play(); });
-  play();   // try immediately; if the browser allows audio autoplay it just starts
-  // otherwise (the usual case) start on first interaction, plus the ♪ toggle
-  const once=()=>{ if(!playing) play(); window.removeEventListener('pointerdown',once); window.removeEventListener('keydown',once); };
-  window.addEventListener('pointerdown',once); window.addEventListener('keydown',once);
+  play();   // if the browser allows audio autoplay it starts now (and the invite stops);
+            // otherwise it waits for the user to click the speaker
 })();
 
 /* ---------- split-flap glyph chapters ---------- */
