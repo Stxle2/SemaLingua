@@ -239,14 +239,18 @@ A quantity **prefix** binds to the node or group that follows it (`quantifiers.j
 
 (`*` for some — not `?`, which is the question marker. `Æ` for all — keyboard-friendly, collision-free.) Quantity composes with everything: `Æ ● ∈ 🤝 ?` = "are all selves in trust?"
 
-## Reference (reserved)
+## Reference & binding (reserved)
 
-Natural reference works by marker (like footnotes), not free anaphora. **`@` dereferences a node** — and since *a name is a subtype of node*, the same operator points to either:
+Reference works by marker (like footnotes), not free anaphora. Two operators:
 
-- `@van` — a node by **name** (agent VÆN)
-- `@2` — a node by **index** (a labeled statement)
+- **Bind** — `LABEL::( expr )` binds a label to a node/expression. The label is a **number or a name**:
+  - `2::( ⛔ → ✅ )` — bind statement #2
+  - `VÆN::( … )` — bind the name VÆN
+- **Deref** — `@LABEL` points to it. Since *a name is a subtype of node*, one operator covers both `@2` (by index) and `@van` / `@VÆN` (by name).
 
-Define a label with `::` → `2::( ⛔ → ✅ )`, then reference it as `@2`. Documented; not yet implemented in the codec.
+**This unifies the namespaces:** `agents.json` / `cast.json` are just **pre-loaded `::` bindings** — a standard library of names; an inline `VÆN::(…)` is the same operation, message-scoped. There is no special "agent" mechanism — only persistent vs in-message bindings.
+
+Status: the `@<name>` half already resolves (referents are loaded); inline `::` binding and `@<index>` are not yet in the codec.
 
 ## Guarantees
 
