@@ -113,6 +113,17 @@ const IMG_RE   = /\.(jpe?g|png|webp|avif)$/i;
 const BG_PERIOD = 7000;
 let kenBurns = false;            // true => stills get a Ken Burns zoom (video autoplay blocked)
 
+// First user interaction unlocks gated media (Safari needs a gesture for video; music too).
+const onUnlock = []; let unlocked = false;
+function fireUnlock(e){
+  if(unlocked) return; unlocked = true;
+  onUnlock.forEach(fn=>{ try{ fn(e); }catch(_){} });
+  window.removeEventListener('pointerdown', fireUnlock);
+  window.removeEventListener('keydown', fireUnlock);
+}
+window.addEventListener('pointerdown', fireUnlock);
+window.addEventListener('keydown', fireUnlock);
+
 // Does muted video autoplay actually work here? Ask the browser, else test-play the real clip.
 async function autoplayOK(sampleVideo){
   try{
@@ -176,30 +187,31 @@ async function startBackdrops(){
   // VIDEO mode (autoplay works + any video exists): per slot use the video, else its
   // image fallback. Otherwise IMAGE mode: the image per slot, videos ignored entirely.
   const firstVideo = stems.map(s=>byStem.get(s).video).find(Boolean);
-  const videoMode = firstVideo && await autoplayOK(firstVideo);
-  const seq = videoMode
-    ? stems.map(s=>{ const e=byStem.get(s); return e.video || e.image; }).filter(Boolean)
-    : stems.map(s=>byStem.get(s).image).filter(Boolean);
-  kenBurns = true;                                    // stills zoom; videos carry their own motion
-  if(!seq.length) return;
+  let videoMode = !!(firstVideo && await autoplayOK(firstVideo));
+  const vidSeq = ()=> stems.map(s=>{ const e=byStem.get(s); return e.video || e.image; }).filter(Boolean);
+  const imgSeq = ()=> stems.map(s=>byStem.get(s).image).filter(Boolean);
+  let seq = videoMode ? vidSeq() : imgSeq();
+  kenBurns = !videoMode;                              // stills zoom until/unless video mode
 
   const layers=[document.getElementById('bgA'),document.getElementById('bgB')];
   let cur=0, i=0;
   const show=()=>{
+    if(!seq.length) return;
     const next=layers[cur^1];
     setLayer(next, seq[i]);
     next.classList.add('on'); layers[cur].classList.remove('on'); cur^=1;
     i=(i+1)%seq.length;                               // sequential loop
   };
-  show();
-  if(seq.length>1) setInterval(show, BG_PERIOD);
+
+  // Safari blocks muted-video autoplay until a gesture — on first interaction, upgrade to video.
+  if(!videoMode && firstVideo){
+    onUnlock.push(()=>{ videoMode=true; kenBurns=false; seq=vidSeq(); i=0; show(); });
+  }
+
+  if(seq.length) show();
+  if(seq.length>1 || firstVideo) setInterval(show, BG_PERIOD);
 }
 startBackdrops();
-
-// fallback: if a browser still blocks muted autoplay, first interaction kicks any videos
-const armVideos=()=>{ document.querySelectorAll('.bg video').forEach(v=>v.play().catch(()=>{}));
-  window.removeEventListener('pointerdown',armVideos); window.removeEventListener('keydown',armVideos); };
-window.addEventListener('pointerdown',armVideos); window.addEventListener('keydown',armVideos);
 
 /* ---------- traffic beacon + email signup ---------- */
 try{ fetch('/api/hit', {cache:'no-store'}); }catch(e){}          // first-party visit count
@@ -243,16 +255,9 @@ const AUDIO_RE = /\.(mp3|ogg|m4a|aac|wav)$/i;
   btn.addEventListener('click',e=>{ e.stopPropagation(); playing?pause():play(); });
   play();   // if the browser allows audio autoplay it starts now (and the invite stops)
 
-  // start on first interaction ANYWHERE (hero, or future content below) — the icon
-  // still toggles; guard so clicking the icon itself doesn't start-then-toggle-off
-  const startOnGesture=(e)=>{
-    if(btn.contains(e.target)) return;
-    if(!playing) play();
-    window.removeEventListener('pointerdown', startOnGesture);
-    window.removeEventListener('keydown', startOnGesture);
-  };
-  window.addEventListener('pointerdown', startOnGesture);
-  window.addEventListener('keydown', startOnGesture);
+  // first interaction anywhere starts music (shares the unlock dispatcher with video);
+  // skip auto-start when they clicked the icon itself (its own toggle handles that)
+  onUnlock.push(e=>{ if(!btn.contains(e.target) && !playing) play(); });
 })();
 
 /* ---------- split-flap glyph chapters ---------- */
