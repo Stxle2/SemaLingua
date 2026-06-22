@@ -213,7 +213,15 @@ A single **terminal** marker (`speech-acts.json`). Bare = statement (unmarked de
 
 ### Stance — the delivery *(how it is meant)* — RESERVED
 
-Enclosing **wrappers** (from LumaGlyph SPEC): `(( ))` tentative / uncertain (offered from a weak stance) · `❮ ❯` emphasis · `〖 〗` stage/broadcast. Documented, not yet implemented in the codec.
+Enclosing **wrappers**, each a distinct posture (refines the LumaGlyph SPEC):
+
+| Stance | Wrapper | Posture |
+|--------|---------|---------|
+| tentative | `(( … ))` | uncertain, weak stance — *offered*, not asserted |
+| active | `❮ … ❯` | pro-active, outward, *bringing-about* (herbeiführend) |
+| firm | `〖 … 〗` | confident, reinforcing — *defends the status quo* |
+
+A spectrum: yielding `(( ))` → driving-outward `❮ ❯` → holding-ground `〖 〗`. Extendable; documented, not yet implemented in the codec.
 
 ⚠️ Stance must **not** reuse single `( )` — that's the grammar's **nesting** operator. Breath/soft delivery needs its own mark, TBD.
 
@@ -223,7 +231,8 @@ Type and stance are orthogonal — combine freely:
 
 ```
 (( ⛔ → ✅ ? ))   a question, asked tentatively
-❮ ⛔ → ✅ ! ❯     a command, with emphasis
+❮ ⛔ → ✅ ! ❯     a command, driven outward (make it happen)
+〖 ⛔ → ✅ 〗      a statement, held firmly (this is how it stands)
 ```
 
 ## Quantity (prefix)
