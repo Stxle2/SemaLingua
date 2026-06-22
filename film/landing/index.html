@@ -60,9 +60,17 @@ function setLayer(el, file){
   if(VID_RE.test(file)){                           // video backdrop (muted loop autoplays)
     el.style.backgroundImage='none';
     const v=document.createElement('video');
-    v.src=file; v.muted=true; v.loop=true; v.autoplay=true; v.playsInline=true;
-    v.setAttribute('playsinline','');
-    el.appendChild(v); v.play().catch(()=>{});
+    // muted MUST be set (attribute + property) before src for autoplay to be allowed
+    v.muted=true; v.defaultMuted=true;
+    v.setAttribute('muted',''); v.setAttribute('autoplay','');
+    v.setAttribute('playsinline',''); v.setAttribute('loop','');
+    v.loop=true; v.autoplay=true; v.playsInline=true; v.preload='auto';
+    v.src=file;
+    el.appendChild(v);
+    const tryPlay=()=>v.play().catch(()=>{});
+    tryPlay();
+    v.addEventListener('loadeddata', tryPlay, {once:true});
+    v.addEventListener('canplay', tryPlay, {once:true});
   } else {
     el.style.backgroundImage=`url("${file}")`;
   }
@@ -88,6 +96,11 @@ async function startBackdrops(){
   if(files.length>1) setInterval(show, BG_PERIOD);
 }
 startBackdrops();
+
+// fallback: if a browser still blocks muted autoplay, first interaction kicks any videos
+const armVideos=()=>{ document.querySelectorAll('.bg video').forEach(v=>v.play().catch(()=>{}));
+  window.removeEventListener('pointerdown',armVideos); window.removeEventListener('keydown',armVideos); };
+window.addEventListener('pointerdown',armVideos); window.addEventListener('keydown',armVideos);
 
 /* ---------- background music (drop a track into /audio/) ---------- */
 const AUDIO_RE = /\.(mp3|ogg|m4a|aac|wav)$/i;
