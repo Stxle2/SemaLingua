@@ -195,6 +195,37 @@ An operator has `id, glyph, code, template, aliases`; `template` uses `{x}` as t
 
 > **Not here:** intensity is **weight** (repetition, `◉◉`); escalation/de-escalation are **transition relations** (`⇈`/`⇊` in `relations.json`). Earlier drafts wrongly filed `⇈/⇊` as "intensify/diminish" modifiers — they are transitions, kin to `→`.
 
+## Type & Stance — two axes of an utterance
+
+An expression carries two **independent** dimensions. Never conflate them.
+
+### Type — the speech act *(what kind of act)*
+
+A single **terminal** marker (`speech-acts.json`). Bare = statement (unmarked default). Extendable.
+
+| Type | Marker | Example | Reads |
+|------|--------|---------|-------|
+| statement | *(none)* / `.` | `⛔ → ✅` | "blocked became restored." |
+| question | `?` | `⛔ → ✅ ?` | "did it?" |
+| command | `!` | `⛔ → ✅ !` | "make it so." |
+
+`? ! .` are unused in every other surface (sigils are `: ~ ^ / = @ $`), so there is no collision.
+
+### Stance — the delivery *(how it is meant)* — RESERVED
+
+Enclosing **wrappers** (from LumaGlyph SPEC): `(( ))` vulnerability · `❮ ❯` emphasis · `〖 〗` stage/broadcast. Documented, not yet implemented in the codec.
+
+⚠️ Stance must **not** reuse single `( )` — that's the grammar's **nesting** operator. Breath/soft delivery needs its own mark, TBD.
+
+### They compose
+
+Type and stance are orthogonal — combine freely:
+
+```
+(( ⛔ → ✅ ? ))   a question, asked vulnerably
+❮ ⛔ → ✅ ! ❯     a command, with emphasis
+```
+
 ## Guarantees
 
 1. **Meaning-lossless, syntax-lossy** — the decoder recovers meaning, not your wording.

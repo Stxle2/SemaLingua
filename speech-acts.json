@@ -1,0 +1,11 @@
+{
+  "kind": "speech-acts",
+  "version": "0.1",
+  "axis": "type",
+  "note": "TYPE of expression (the speech act): a single TERMINAL marker at the end of an expression — what kind of act it is. Orthogonal to STANCE (how it is delivered; see SCHEMA). Bare = statement (the unmarked default). The set is extendable (ack, promise, ... can be added) under the same one-terminal-marker rule.",
+  "acts": [
+    {"id": "statement", "glyph": ".", "code": ".", "gloss": "statement"},
+    {"id": "question",  "glyph": "?", "code": "?", "gloss": "question"},
+    {"id": "command",   "glyph": "!", "code": "!", "gloss": "command"}
+  ]
+}
