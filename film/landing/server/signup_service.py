@@ -30,7 +30,7 @@ STATS_KEY = os.environ.get("MOVIE_STATS_KEY", "")
 SALT = os.environ.get("MOVIE_SALT", "movie-lumavita")
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
-SIGNUPS = os.path.join(DATA_DIR, "signups.csv")
+SIGNUPS = os.path.join(DATA_DIR, "signups.jsonl")
 VISITS = os.path.join(DATA_DIR, "visits.log")
 os.makedirs(DATA_DIR, exist_ok=True)
 
@@ -47,9 +47,10 @@ def existing_emails() -> set[str]:
     if os.path.exists(SIGNUPS):
         with open(SIGNUPS, encoding="utf-8") as f:
             for line in f:
-                parts = line.rstrip("\n").split(",")
-                if len(parts) >= 3:
-                    out.add(parts[2].lower())
+                try:
+                    out.add((json.loads(line).get("email") or "").lower())
+                except Exception:
+                    pass
     return out
 
 
@@ -111,9 +112,11 @@ class Handler(BaseHTTPRequestHandler):
         if email in existing_emails():
             self._json({"ok": True, "dup": True})
             return
+        note = (data.get("note") or "").strip().replace("\r", " ").replace("\n", " ")[:500]
+        rec = {"ts": int(time.time()), "ip": ip_hash(self.headers), "email": email, "note": note}
         try:
             with open(SIGNUPS, "a", encoding="utf-8") as f:
-                f.write(f"{int(time.time())},{ip_hash(self.headers)},{email}\n")
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         except OSError:
             self._json({"error": "storage"}, 500)
             return
