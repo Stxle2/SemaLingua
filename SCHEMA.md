@@ -221,7 +221,7 @@ Enclosing **wrappers**, each a distinct posture (refines the LumaGlyph SPEC):
 | active | `❮ … ❯` | pro-active, outward, *bringing-about* (herbeiführend) |
 | firm | `〖 … 〗` | confident, reinforcing — *defends the status quo* |
 
-A spectrum: yielding `(( ))` → driving-outward `❮ ❯` → holding-ground `〖 〗`. Extendable; documented, not yet implemented in the codec.
+A spectrum: yielding `(( ))` → driving-outward `❮ ❯` → holding-ground `〖 〗`. **Extendable** — a new posture is a new `open/close/gloss` entry in `stances.json` (zero engine change). Implemented; composes with Type and content (`〖 … 〗 ?` = a firmly-held question).
 
 ⚠️ Stance must **not** reuse single `( )` — that's the grammar's **nesting** operator. Breath/soft delivery needs its own mark, TBD.
 

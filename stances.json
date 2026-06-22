@@ -1,0 +1,11 @@
+{
+  "kind": "stances",
+  "version": "0.1",
+  "axis": "stance",
+  "note": "STANCE = the posture/delivery of an expression — an ENCLOSING wrapper (open … close) around the whole expression or a sub-group. Orthogonal to Type (speech act) and to content. Extendable: add a new posture by adding an entry with a distinct open/close pair. Must not reuse single ( ) which is the grammar's nesting operator.",
+  "stances": [
+    {"id": "tentative", "open": "((", "close": "))", "gloss": "tentative"},
+    {"id": "active",    "open": "❮",  "close": "❯",  "gloss": "active"},
+    {"id": "firm",      "open": "〖",  "close": "〗",  "gloss": "firm"}
+  ]
+}
