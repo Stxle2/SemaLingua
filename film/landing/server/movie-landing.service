@@ -1,0 +1,18 @@
+[Unit]
+Description=movie.lumavita.org landing backend (email signups + visit beacon)
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/movie-landing.env
+ExecStart=/usr/bin/python3 /opt/movie-landing/signup_service.py
+Restart=on-failure
+RestartSec=2
+User=root
+# hardening
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/movie-landing
+
+[Install]
+WantedBy=multi-user.target

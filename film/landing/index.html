@@ -33,6 +33,24 @@
   .meaning{margin-top:30px;height:28px;font-style:italic;color:var(--dim);font-size:19px;
            letter-spacing:1px;opacity:0;transition:opacity .5s;text-shadow:0 2px 10px #000}
   .meaning.show{opacity:1}
+  /* notify signup */
+  .notify{margin-top:42px;display:flex;align-items:center;gap:10px;
+          opacity:0;transition:opacity 1s ease .6s}
+  .notify.show{opacity:.92}
+  .notify input.email{width:300px;max-width:62vw;background:transparent;border:none;
+          border-bottom:1px solid #39455c;color:var(--ink);
+          font:16px/1.5 Georgia,serif;letter-spacing:1px;padding:7px 2px;text-align:center;
+          transition:border-color .3s}
+  .notify input.email::placeholder{color:#5b657b;letter-spacing:2px;font-style:italic}
+  .notify input.email:focus{outline:none;border-color:var(--gold)}
+  .notify button{background:transparent;border:1px solid #39455c;color:#cdd5e3;border-radius:50%;
+          width:40px;height:40px;font-size:20px;line-height:1;cursor:pointer;
+          transition:color .25s,border-color .25s,transform .15s;text-shadow:0 0 10px #0008}
+  .notify button:hover{color:var(--gold);border-color:var(--gold);transform:scale(1.08)}
+  .notify .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .notify-msg{margin-top:14px;height:22px;font-size:15px;letter-spacing:1px;color:var(--gold);
+          opacity:0;transition:opacity .5s;text-shadow:0 2px 10px #000}
+  .notify-msg.show{opacity:1}
   .brand{position:fixed;bottom:22px;left:0;right:0;text-align:center;font-size:12px;
          letter-spacing:6px;color:#9aa6bd;text-shadow:0 2px 8px #000}
   .sound{position:fixed;top:18px;right:18px;width:46px;height:46px;border-radius:50%;z-index:10;
@@ -57,6 +75,13 @@
   <div class="stage">
     <div class="board" id="board" aria-label="Ad Astra Celestia"></div>
     <div class="meaning" id="meaning"></div>
+    <form class="notify" id="notify" autocomplete="on">
+      <input class="email" id="email" type="email" inputmode="email"
+             placeholder="be notified when it goes live" aria-label="email" required>
+      <button type="submit" aria-label="notify me" title="notify me">↦</button>
+      <input class="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </form>
+    <div class="notify-msg" id="notify-msg"></div>
   </div>
   <div class="brand">AD ASTRA &nbsp;|&nbsp; CELESTIA</div>
   <audio id="bgm" loop preload="auto"></audio>
@@ -165,6 +190,27 @@ startBackdrops();
 const armVideos=()=>{ document.querySelectorAll('.bg video').forEach(v=>v.play().catch(()=>{}));
   window.removeEventListener('pointerdown',armVideos); window.removeEventListener('keydown',armVideos); };
 window.addEventListener('pointerdown',armVideos); window.addEventListener('keydown',armVideos);
+
+/* ---------- traffic beacon + email signup ---------- */
+try{ fetch('/api/hit', {cache:'no-store'}); }catch(e){}          // first-party visit count
+(function(){
+  const f=document.getElementById('notify'), msg=document.getElementById('notify-msg');
+  const email=document.getElementById('email'), hp=f.querySelector('.hp');
+  setTimeout(()=>f.classList.add('show'), 1200);                 // ease it in after the glyphs
+  const say=(t,ok=true)=>{ msg.textContent=t; msg.style.color=ok?'var(--gold)':'#c98a8a'; msg.classList.add('show'); };
+  f.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const addr=(email.value||'').trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(addr)){ say('a valid signal, please', false); return; }
+    try{
+      const r=await fetch('/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({email:addr, hp:hp.value})});
+      const d=await r.json();
+      if(d.ok){ f.style.display='none'; say(d.dup ? '◉  already on the list' : '◉  you’ll be the first to know'); }
+      else say('something glitched — try again', false);
+    }catch(err){ say('something glitched — try again', false); }
+  });
+})();
 
 /* ---------- background music (drop a track into /audio/) ---------- */
 const AUDIO_RE = /\.(mp3|ogg|m4a|aac|wav)$/i;
