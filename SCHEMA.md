@@ -213,7 +213,7 @@ A single **terminal** marker (`speech-acts.json`). Bare = statement (unmarked de
 
 ### Stance — the delivery *(how it is meant)* — RESERVED
 
-Enclosing **wrappers** (from LumaGlyph SPEC): `(( ))` vulnerability · `❮ ❯` emphasis · `〖 〗` stage/broadcast. Documented, not yet implemented in the codec.
+Enclosing **wrappers** (from LumaGlyph SPEC): `(( ))` tentative / uncertain (offered from a weak stance) · `❮ ❯` emphasis · `〖 〗` stage/broadcast. Documented, not yet implemented in the codec.
 
 ⚠️ Stance must **not** reuse single `( )` — that's the grammar's **nesting** operator. Breath/soft delivery needs its own mark, TBD.
 
@@ -222,9 +222,31 @@ Enclosing **wrappers** (from LumaGlyph SPEC): `(( ))` vulnerability · `❮ ❯`
 Type and stance are orthogonal — combine freely:
 
 ```
-(( ⛔ → ✅ ? ))   a question, asked vulnerably
+(( ⛔ → ✅ ? ))   a question, asked tentatively
 ❮ ⛔ → ✅ ! ❯     a command, with emphasis
 ```
+
+## Quantity (prefix)
+
+A quantity **prefix** binds to the node or group that follows it (`quantifiers.json` + dynamic numbers):
+
+| Quantity | Marker | Example | Reads |
+|----------|--------|---------|-------|
+| exact | `<n>` | `4 ◉` · `4 ( … )` | four presences |
+| none | `0` | `0 ◌` | no dormancy |
+| some | `*` | `* ●` | some selves |
+| all | `Æ` | `Æ ●` | all selves |
+
+(`*` for some — not `?`, which is the question marker. `Æ` for all — keyboard-friendly, collision-free.) Quantity composes with everything: `Æ ● ∈ 🤝 ?` = "are all selves in trust?"
+
+## Reference (reserved)
+
+Natural reference works by marker (like footnotes), not free anaphora. **`@` dereferences a node** — and since *a name is a subtype of node*, the same operator points to either:
+
+- `@van` — a node by **name** (agent VÆN)
+- `@2` — a node by **index** (a labeled statement)
+
+Define a label with `::` → `2::( ⛔ → ✅ )`, then reference it as `@2`. Documented; not yet implemented in the codec.
 
 ## Guarantees
 

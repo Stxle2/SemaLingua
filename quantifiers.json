@@ -1,0 +1,9 @@
+{
+  "kind": "quantifiers",
+  "version": "0.1",
+  "note": "Quantity PREFIX on a node or group (a multiplier). A literal number (4 = exact count, 0 = none), or the markers below. Prefix position: '4 ◉' = four presences, 'Æ ●' = all selves, '* ●' = some selves, '0 ◌' = no dormancy. Numbers (incl. 0) are dynamic and not listed here.",
+  "quantifiers": [
+    {"id": "some", "glyph": "*", "code": "*", "gloss": "some"},
+    {"id": "all",  "glyph": "Æ", "code": "Æ", "gloss": "all"}
+  ]
+}
