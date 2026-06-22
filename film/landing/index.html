@@ -12,6 +12,8 @@
   .bg{position:fixed;inset:0;background-size:cover;background-position:center;overflow:hidden;
       opacity:0;transition:opacity 1.6s ease;filter:saturate(1.04)}
   .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  @keyframes kb { from { transform: scale(1) } to { transform: scale(1.10) } }
+  .bg.kb { animation: kb 8.5s ease-out forwards }   /* Ken Burns for stills when video autoplay is blocked */
   .bg.on{opacity:1}
   .scrim{position:fixed;inset:0;pointer-events:none;background:
       radial-gradient(135% 115% at 50% 45%, transparent 60%, #0007 100%)}
@@ -55,12 +57,33 @@
 const MEDIA_RE = /\.(jpe?g|png|webp|avif|mp4|webm)$/i;
 const VID_RE   = /\.(mp4|webm)$/i;
 const BG_PERIOD = 7000;
+let kenBurns = false;            // true => stills get a Ken Burns zoom (video autoplay blocked)
+
+// Does muted video autoplay actually work here? Ask the browser, else test-play the real clip.
+async function autoplayOK(sampleVideo){
+  try{
+    if(navigator.getAutoplayPolicy){
+      const p = navigator.getAutoplayPolicy('mediaelement');
+      if(p==='disallowed') return false;
+      if(p==='allowed' || p==='allowed-muted') return true;
+    }
+  }catch(e){}
+  if(!sampleVideo) return true;                      // no video to worry about
+  return await new Promise(res=>{
+    const v=document.createElement('video');
+    v.muted=true; v.defaultMuted=true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.playsInline=true;
+    v.src=sampleVideo; let done=false;
+    const fin=ok=>{ if(!done){ done=true; try{v.pause();}catch(e){} res(ok); } };
+    v.play().then(()=>fin(true)).catch(()=>fin(false));
+    setTimeout(()=>fin(false), 1500);                // safety: treat slow/hung as blocked
+  });
+}
+
 function setLayer(el, file){
-  el.innerHTML='';
+  el.innerHTML=''; el.classList.remove('kb');
   if(VID_RE.test(file)){                           // video backdrop (muted loop autoplays)
     el.style.backgroundImage='none';
     const v=document.createElement('video');
-    // muted MUST be set (attribute + property) before src for autoplay to be allowed
     v.muted=true; v.defaultMuted=true;
     v.setAttribute('muted',''); v.setAttribute('autoplay','');
     v.setAttribute('playsinline',''); v.setAttribute('loop','');
@@ -73,8 +96,10 @@ function setLayer(el, file){
     v.addEventListener('canplay', tryPlay, {once:true});
   } else {
     el.style.backgroundImage=`url("${file}")`;
+    if(kenBurns){ void el.offsetWidth; el.classList.add('kb'); }   // animate the still
   }
 }
+
 async function startBackdrops(){
   let files = [];
   try{
@@ -84,6 +109,12 @@ async function startBackdrops(){
   }catch(e){ /* no folder / not json -> gradient fallback */ }
   if(!files.length) return;
   files.sort();                                     // backdrop_001, _002, ... in order
+  const firstVideo = files.find(f=>VID_RE.test(f));
+  if(firstVideo && !(await autoplayOK(firstVideo))){ // autoplay blocked -> stills only, zoomed
+    kenBurns = true;
+    files = files.filter(f=>!VID_RE.test(f));
+  }
+  if(!files.length) return;
   const layers=[document.getElementById('bgA'),document.getElementById('bgB')];
   let cur=0, i=0;
   const show=()=>{
@@ -119,7 +150,8 @@ const AUDIO_RE = /\.(mp3|ogg|m4a|aac|wav)$/i;
   const play =()=>{ bgm.play().then(()=>{playing=true; btn.textContent='♪ on';}).catch(()=>{}); };
   const pause=()=>{ bgm.pause(); playing=false; btn.textContent='♪ off'; };
   btn.addEventListener('click',e=>{ e.stopPropagation(); playing?pause():play(); });
-  // browsers block autoplay-with-sound until a gesture — start on first interaction
+  play();   // try immediately; if the browser allows audio autoplay it just starts
+  // otherwise (the usual case) start on first interaction, plus the ♪ toggle
   const once=()=>{ if(!playing) play(); window.removeEventListener('pointerdown',once); window.removeEventListener('keydown',once); };
   window.addEventListener('pointerdown',once); window.addEventListener('keydown',once);
 })();
