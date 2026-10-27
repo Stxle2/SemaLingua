@@ -48,7 +48,11 @@ SOURCE —relation→ TARGET
 
 **Modulation on a node:** **weight** = repetition (`◉◉` = intense) · **operators** = `¬` negate, `◂` past, `▸` future.
 
-**Composition:** chain (`⛔ → 🔧 → ✅`) and nest (`@a ⊳ (⛔→✅) ⊳ @b`) → it's a graph, not a line.
+**Composition:** chain (`⛔ → 💡 → ✅`) and nest (`@van ⊳ (⛔→✅) ⊳ @kym`) → it's a graph, not a line.
+
+**Reading rule:** chains are **left-associative** — `a → b ⊗ c` means `(a → b) ⊗ c`; write `a → ( b ⊗ c )` for any other grouping. All relations share one precedence level.
+
+**Deterministic, but not literal:** the *structure* decodes the same way every time; the words you translate it into are free. That's the sense in which meaning survives and wording need not.
 
 ## Four axes of an utterance (they compose)
 

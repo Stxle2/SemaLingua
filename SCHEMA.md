@@ -129,10 +129,12 @@ A node can be a concept, an affect, a state, an agent, a system — or **another
 
 ### Composition → graphs
 
-- **chain:** target flows into the next source — `⛔ → 🔧 → ✅`
-- **nest:** a whole triple is a node — `@⚡ ⊳ (⛔ → ✅) ⊳ @🌊` ("VÆN tells Kyma: blocked became restored")
+- **chain:** target flows into the next source — `⛔ → 💡 → ✅`
+- **nest:** a whole triple is a node — `@van ⊳ (⛔ → ✅) ⊳ @kym` ("VÆN tells Kyma: blocked became restored")
 
 Lines become graphs; graphs express anything.
+
+**Reading rule — left-associative.** A chain of relations groups from the left: `a → b ⊗ c` is `(a → b) ⊗ c`. Any other grouping must be written with parentheses: `a → ( b ⊗ c )`. All relations share one precedence level; there is no hidden operator priority. Example: `( ● ∈ ·∅· ) ⊗ ◉` = "I am in the held silence, and there is presence"; `● ∈ ( ·∅· ⊗ ◉ )` = "I am inside a silence that holds presence."
 
 A register lives in exactly one file: `registers/<register>.json`. **Adding a register = adding a file.** No code changes. This is the scalability seam.
 
