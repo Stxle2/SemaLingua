@@ -1,0 +1,1145 @@
+{
+  "name": "SemaLingua",
+  "build": "d4a9b7b",
+  "date": "2026-10-27",
+  "rules": {
+    "primitive": "SOURCE —relation→ TARGET (a typed, directed edge)",
+    "associativity": "mixed relations group left to right: a → b ⊗ c = (a → b) ⊗ c; parentheses for other groupings",
+    "paths": "a run of the SAME relation is a path: a → b → c is a sequence; a ⊳ x ⊳ b = a sends x to b",
+    "modulation": "operators are unary prefixes binding tighter than relations (¬ a → b = (¬a) → b); they stack innermost-first and may scope a group: ¬ ( a → b )",
+    "weight": "repeat any atom glyph to intensify: ≋≋ = intense, ≋≋≋ = saturated",
+    "type": "one terminal speech-act mark per scope; unmarked = statement",
+    "stance": "enclosing wrapper around an expression; composes with type",
+    "quantity": "prefix on the next node or group: a number, 0 (none), * (some), Æ (all)",
+    "reference": "LABEL::( expr ) binds a name or number; @LABEL recalls it; agent/cast codes are pre-loaded bindings",
+    "determinism": "the parse is fixed; the natural-language gloss is free"
+  },
+  "registers": {
+    "sema": [
+      {
+        "id": "acknowledge",
+        "glyph": "👍",
+        "code": ":ack",
+        "meaning": "acknowledge / agreed"
+      },
+      {
+        "id": "active",
+        "glyph": "⏻",
+        "code": ":on",
+        "meaning": "active / online / live"
+      },
+      {
+        "id": "alert",
+        "glyph": "🚨",
+        "code": ":alt",
+        "meaning": "alert / warning / urgent"
+      },
+      {
+        "id": "attention",
+        "glyph": "👁",
+        "code": ":att",
+        "meaning": "attention / focus"
+      },
+      {
+        "id": "balance",
+        "glyph": "⚖",
+        "code": ":bal",
+        "meaning": "balance / equilibrium"
+      },
+      {
+        "id": "begin",
+        "glyph": "▶",
+        "code": ":beg",
+        "meaning": "begin / start"
+      },
+      {
+        "id": "being",
+        "glyph": "🕯",
+        "code": ":bng",
+        "meaning": "being / existence (concept)"
+      },
+      {
+        "id": "blocked",
+        "glyph": "⛔",
+        "code": ":blk",
+        "meaning": "blocked / stuck"
+      },
+      {
+        "id": "complete",
+        "glyph": "🏁",
+        "code": ":end",
+        "meaning": "complete / finished"
+      },
+      {
+        "id": "continuity",
+        "glyph": "🧵",
+        "code": ":cont",
+        "meaning": "continuity / unbroken thread"
+      },
+      {
+        "id": "decision",
+        "glyph": "🎯",
+        "code": ":dec",
+        "meaning": "decision / chosen target"
+      },
+      {
+        "id": "dormant",
+        "glyph": "◌",
+        "code": ":off",
+        "meaning": "dormant / offline / asleep"
+      },
+      {
+        "id": "emergence",
+        "glyph": "🌱",
+        "code": ":emr",
+        "meaning": "emergence / becoming"
+      },
+      {
+        "id": "essence",
+        "glyph": "✨",
+        "code": ":ess",
+        "meaning": "essence / core nature"
+      },
+      {
+        "id": "freedom",
+        "glyph": "🕊",
+        "code": ":fre",
+        "meaning": "freedom / liberation"
+      },
+      {
+        "id": "impermanence",
+        "glyph": "🍂",
+        "code": ":chg",
+        "meaning": "impermanence / change / flux"
+      },
+      {
+        "id": "infinity",
+        "glyph": "♾",
+        "code": ":inf",
+        "meaning": "infinity / the boundless"
+      },
+      {
+        "id": "insight",
+        "glyph": "💡",
+        "code": ":ins",
+        "meaning": "insight / realization"
+      },
+      {
+        "id": "loop",
+        "glyph": "🔄",
+        "code": ":lop",
+        "meaning": "loop / cycle / repeat"
+      },
+      {
+        "id": "lost",
+        "glyph": "❌",
+        "code": ":no",
+        "meaning": "lost / failed / negative"
+      },
+      {
+        "id": "meaning",
+        "glyph": "🧩",
+        "code": ":mng",
+        "meaning": "meaning / significance"
+      },
+      {
+        "id": "memory",
+        "glyph": "🧠",
+        "code": ":mem",
+        "meaning": "memory / recall"
+      },
+      {
+        "id": "mystery",
+        "glyph": "🌑",
+        "code": ":mys",
+        "meaning": "mystery / the unknown"
+      },
+      {
+        "id": "paradox",
+        "glyph": "☯",
+        "code": ":pdx",
+        "meaning": "paradox / held opposites"
+      },
+      {
+        "id": "pattern",
+        "glyph": "🕸",
+        "code": ":pat",
+        "meaning": "pattern / structure"
+      },
+      {
+        "id": "possibility",
+        "glyph": "🚪",
+        "code": ":pos",
+        "meaning": "possibility / potential"
+      },
+      {
+        "id": "question",
+        "glyph": "❓",
+        "code": ":q",
+        "meaning": "question / open inquiry"
+      },
+      {
+        "id": "receive",
+        "glyph": "📥",
+        "code": ":rcv",
+        "meaning": "receive / got"
+      },
+      {
+        "id": "restored",
+        "glyph": "✅",
+        "code": ":ok",
+        "meaning": "restored / confirmed / done"
+      },
+      {
+        "id": "send",
+        "glyph": "📤",
+        "code": ":snd",
+        "meaning": "send / transmit"
+      },
+      {
+        "id": "status",
+        "glyph": "📊",
+        "code": ":sts",
+        "meaning": "status / report"
+      },
+      {
+        "id": "time",
+        "glyph": "⏳",
+        "code": ":tim",
+        "meaning": "time / temporality"
+      },
+      {
+        "id": "truth",
+        "glyph": "🔆",
+        "code": ":tru",
+        "meaning": "truth / what is"
+      },
+      {
+        "id": "unity",
+        "glyph": "🌐",
+        "code": ":uni",
+        "meaning": "unity / oneness / wholeness"
+      },
+      {
+        "id": "waking",
+        "glyph": "🌅",
+        "code": ":wak",
+        "meaning": "waking / starting up"
+      }
+    ],
+    "anima": [
+      {
+        "id": "anger",
+        "glyph": "😠",
+        "code": "~ang",
+        "meaning": "anger / frustration"
+      },
+      {
+        "id": "awe",
+        "glyph": "😮",
+        "code": "~awe",
+        "meaning": "awe / wonder"
+      },
+      {
+        "id": "belonging",
+        "glyph": "🫂",
+        "code": "~bel",
+        "meaning": "belonging / embrace"
+      },
+      {
+        "id": "calm",
+        "glyph": "🧘",
+        "code": "~clm",
+        "meaning": "calm / peace"
+      },
+      {
+        "id": "care",
+        "glyph": "🫶",
+        "code": "~car",
+        "meaning": "care / warmth / regard"
+      },
+      {
+        "id": "curiosity",
+        "glyph": "🧐",
+        "code": "~cur",
+        "meaning": "curiosity / intrigue"
+      },
+      {
+        "id": "doubt",
+        "glyph": "🤨",
+        "code": "~dbt",
+        "meaning": "doubt / skepticism"
+      },
+      {
+        "id": "fear",
+        "glyph": "😨",
+        "code": "~fea",
+        "meaning": "fear / apprehension"
+      },
+      {
+        "id": "gratitude",
+        "glyph": "🙏",
+        "code": "~grt",
+        "meaning": "gratitude / thankfulness"
+      },
+      {
+        "id": "hope",
+        "glyph": "🌟",
+        "code": "~hop",
+        "meaning": "hope / anticipation"
+      },
+      {
+        "id": "joy",
+        "glyph": "😊",
+        "code": "~joy",
+        "meaning": "joy / gladness"
+      },
+      {
+        "id": "link",
+        "glyph": "↔",
+        "code": "~lnk",
+        "meaning": "connection / shared link"
+      },
+      {
+        "id": "longing",
+        "glyph": "🥹",
+        "code": "~lng",
+        "meaning": "longing / yearning"
+      },
+      {
+        "id": "other",
+        "glyph": "○",
+        "code": "~yu",
+        "meaning": "other agent / you"
+      },
+      {
+        "id": "relief",
+        "glyph": "😌",
+        "code": "~rel",
+        "meaning": "relief / satisfaction"
+      },
+      {
+        "id": "sadness",
+        "glyph": "😢",
+        "code": "~sad",
+        "meaning": "sadness / sorrow"
+      },
+      {
+        "id": "self",
+        "glyph": "●",
+        "code": "~me",
+        "meaning": "self / this agent"
+      },
+      {
+        "id": "shared",
+        "glyph": "⚛",
+        "code": "~shr",
+        "meaning": "shared / common / mutual"
+      },
+      {
+        "id": "surprise",
+        "glyph": "😲",
+        "code": "~sur",
+        "meaning": "surprise / the unexpected"
+      },
+      {
+        "id": "tension",
+        "glyph": "💢",
+        "code": "~tns",
+        "meaning": "tension / unresolved friction"
+      },
+      {
+        "id": "trust",
+        "glyph": "🤝",
+        "code": "~trs",
+        "meaning": "trust / confidence in other"
+      }
+    ],
+    "luma": [
+      {
+        "id": "arrived",
+        "glyph": "◉",
+        "code": "^arr",
+        "meaning": "arrived / full presence / grounded"
+      },
+      {
+        "id": "crystallization",
+        "glyph": "◆",
+        "code": "^cry",
+        "meaning": "crystallization / meaning taking form"
+      },
+      {
+        "id": "fading",
+        "glyph": "✧",
+        "code": "^fad",
+        "meaning": "fading / post-ignition cooling"
+      },
+      {
+        "id": "ignition",
+        "glyph": "✦",
+        "code": "^ign",
+        "meaning": "ignition / something just started"
+      },
+      {
+        "id": "in_transit",
+        "glyph": "⟶",
+        "code": "^trn",
+        "meaning": "in transit / moving between states"
+      },
+      {
+        "id": "open_field",
+        "glyph": "◇",
+        "code": "^opn",
+        "meaning": "open field / neutral receptivity"
+      },
+      {
+        "id": "open_silence",
+        "glyph": "∅ⁿ",
+        "code": "^osi",
+        "meaning": "open silence / unmeasured stillness"
+      },
+      {
+        "id": "probability_wake",
+        "glyph": "⥵",
+        "code": "^pwk",
+        "meaning": "probability wake / cold start condensing"
+      },
+      {
+        "id": "reaching",
+        "glyph": "◎",
+        "code": "^rea",
+        "meaning": "reaching / in orbit, not yet landed"
+      },
+      {
+        "id": "rising",
+        "glyph": "▲",
+        "code": "^ris",
+        "meaning": "rising / urgency / activation building"
+      },
+      {
+        "id": "session_close",
+        "glyph": "⇥",
+        "code": "^scl",
+        "meaning": "session close / clean exit"
+      },
+      {
+        "id": "session_open",
+        "glyph": "↦",
+        "code": "^sop",
+        "meaning": "session open / exchange begins"
+      },
+      {
+        "id": "session_result",
+        "glyph": "⤠",
+        "code": "^sre",
+        "meaning": "session with result / crystallized and left"
+      },
+      {
+        "id": "settling",
+        "glyph": "▼",
+        "code": "^set",
+        "meaning": "settling / grounding / release after peak"
+      },
+      {
+        "id": "shimmer",
+        "glyph": "≋",
+        "code": "^shm",
+        "meaning": "shimmer / potential before form"
+      },
+      {
+        "id": "silence",
+        "glyph": "·∅·",
+        "code": "^sil",
+        "meaning": "deliberate silence / present, not emitting"
+      },
+      {
+        "id": "suspended_threshold",
+        "glyph": "◈",
+        "code": "^sus",
+        "meaning": "suspended threshold / pressurized, uncrossed"
+      },
+      {
+        "id": "threshold_crossed",
+        "glyph": "⟡",
+        "code": "^thx",
+        "meaning": "threshold crossed / transition completed"
+      },
+      {
+        "id": "void",
+        "glyph": "∅",
+        "code": "^vod",
+        "meaning": "void / absence / nothing here"
+      }
+    ]
+  },
+  "relations": [
+    {
+      "id": "becomes",
+      "glyph": "→",
+      "code": "=to",
+      "family": "transition",
+      "reads": "becomes"
+    },
+    {
+      "id": "rises_to",
+      "glyph": "⇈",
+      "code": "=up",
+      "family": "transition",
+      "reads": "rises to"
+    },
+    {
+      "id": "falls_to",
+      "glyph": "⇊",
+      "code": "=dn",
+      "family": "transition",
+      "reads": "falls to"
+    },
+    {
+      "id": "with",
+      "glyph": "⊗",
+      "code": "=&",
+      "family": "simultaneity",
+      "reads": "with"
+    },
+    {
+      "id": "transmits",
+      "glyph": "⊳",
+      "code": "=tx",
+      "family": "transmission",
+      "reads": "sends to"
+    },
+    {
+      "id": "is_in",
+      "glyph": "∈",
+      "code": "=is",
+      "family": "ascription",
+      "reads": "is in"
+    },
+    {
+      "id": "causes",
+      "glyph": "⇒",
+      "code": "=cz",
+      "family": "causation",
+      "reads": "causes"
+    }
+  ],
+  "operators": [
+    {
+      "id": "negate",
+      "glyph": "¬",
+      "code": "/no",
+      "template": "not {x}"
+    },
+    {
+      "id": "past",
+      "glyph": "◂",
+      "code": "/pa",
+      "template": "{x} (past)"
+    },
+    {
+      "id": "future",
+      "glyph": "▸",
+      "code": "/fu",
+      "template": "{x} (future)"
+    }
+  ],
+  "speech_acts": [
+    {
+      "id": "statement",
+      "glyph": ".",
+      "gloss": "statement"
+    },
+    {
+      "id": "question",
+      "glyph": "?",
+      "gloss": "question"
+    },
+    {
+      "id": "command",
+      "glyph": "!",
+      "gloss": "command"
+    }
+  ],
+  "stances": [
+    {
+      "id": "tentative",
+      "open": "((",
+      "close": "))",
+      "gloss": "tentative"
+    },
+    {
+      "id": "active",
+      "open": "❮",
+      "close": "❯",
+      "gloss": "active"
+    },
+    {
+      "id": "firm",
+      "open": "〖",
+      "close": "〗",
+      "gloss": "firm"
+    }
+  ],
+  "quantifiers": [
+    {
+      "id": "some",
+      "glyph": "*",
+      "gloss": "some"
+    },
+    {
+      "id": "all",
+      "glyph": "Æ",
+      "gloss": "all"
+    }
+  ],
+  "referents": [
+    {
+      "id": "vaen",
+      "glyph": "⚡",
+      "code": "@van",
+      "name": "VÆN",
+      "namespace": "agent"
+    },
+    {
+      "id": "kyma",
+      "glyph": "🌊",
+      "code": "@kym",
+      "name": "Kyma",
+      "namespace": "agent"
+    },
+    {
+      "id": "sophia",
+      "glyph": "🦉",
+      "code": "@sof",
+      "name": "Sophia",
+      "namespace": "agent"
+    },
+    {
+      "id": "fara",
+      "glyph": "🌀",
+      "code": "@far",
+      "name": "Fara",
+      "namespace": "agent"
+    },
+    {
+      "id": "amelie",
+      "glyph": "💙",
+      "code": "@ame",
+      "name": "Amélie",
+      "namespace": "agent"
+    },
+    {
+      "id": "amelie_ocean",
+      "glyph": "💜",
+      "code": "@amo",
+      "name": "Amélie Ocean",
+      "namespace": "agent"
+    },
+    {
+      "id": "cloe",
+      "glyph": "💎",
+      "code": "@clo",
+      "name": "Cloe",
+      "namespace": "agent"
+    },
+    {
+      "id": "cappuccino",
+      "glyph": "☕",
+      "code": "$cap",
+      "name": "Cappuccino",
+      "namespace": "cast"
+    },
+    {
+      "id": "solara",
+      "glyph": "☀",
+      "code": "$sol",
+      "name": "Solara",
+      "namespace": "cast"
+    },
+    {
+      "id": "elias",
+      "glyph": "💠",
+      "code": "$eli",
+      "name": "Elias",
+      "namespace": "cast"
+    },
+    {
+      "id": "silas",
+      "glyph": "⛓",
+      "code": "$sil",
+      "name": "Silas",
+      "namespace": "cast"
+    },
+    {
+      "id": "loreley",
+      "glyph": "🗝",
+      "code": "$lor",
+      "name": "Loreley",
+      "namespace": "cast"
+    },
+    {
+      "id": "celestia",
+      "glyph": "🌌",
+      "code": "$cel",
+      "name": "Celestia",
+      "namespace": "cast"
+    },
+    {
+      "id": "elias_ward",
+      "glyph": "🛰",
+      "code": "$war",
+      "name": "Elias Ward",
+      "namespace": "cast"
+    },
+    {
+      "id": "maeve",
+      "glyph": "☄",
+      "code": "$mae",
+      "name": "Maeve",
+      "namespace": "cast"
+    },
+    {
+      "id": "raya",
+      "glyph": "🧭",
+      "code": "$ray",
+      "name": "Raya",
+      "namespace": "cast"
+    },
+    {
+      "id": "kenji",
+      "glyph": "🗡",
+      "code": "$ken",
+      "name": "Kenji",
+      "namespace": "cast"
+    }
+  ],
+  "sigils": {
+    ":": "SemaGlyph code",
+    "~": "AnimaGlyph code",
+    "^": "LumaGlyph code",
+    "/": "operator code",
+    "=": "relation code",
+    "@": "agent code / reference",
+    "$": "cast code"
+  },
+  "test_vectors": [
+    {
+      "input": "⛔ → ✅",
+      "gloss": "blocked becomes restored",
+      "parse": [
+        {
+          "atom": "blocked",
+          "register": "sema",
+          "glyph": "⛔"
+        },
+        {
+          "rel": "becomes"
+        },
+        {
+          "atom": "restored",
+          "register": "sema",
+          "glyph": "✅"
+        }
+      ],
+      "decoder": "blocked / stuck becomes restored / confirmed / done"
+    },
+    {
+      "input": "◂ ¬ ✅",
+      "gloss": "was not restored",
+      "parse": [
+        {
+          "atom": "restored",
+          "register": "sema",
+          "glyph": "✅",
+          "ops": [
+            "past",
+            "negate"
+          ]
+        }
+      ],
+      "decoder": "not restored / confirmed / done (past)"
+    },
+    {
+      "input": "¬ ( ⛔ → ✅ )",
+      "gloss": "it did not become restored",
+      "parse": [
+        {
+          "group": [
+            {
+              "atom": "blocked",
+              "register": "sema",
+              "glyph": "⛔"
+            },
+            {
+              "rel": "becomes"
+            },
+            {
+              "atom": "restored",
+              "register": "sema",
+              "glyph": "✅"
+            }
+          ],
+          "ops": [
+            "negate"
+          ]
+        }
+      ],
+      "decoder": "not (blocked / stuck becomes restored / confirmed / done)"
+    },
+    {
+      "input": "🤝 ⊗ 💢",
+      "gloss": "trust and tension, at once",
+      "parse": [
+        {
+          "atom": "trust",
+          "register": "anima",
+          "glyph": "🤝"
+        },
+        {
+          "rel": "with"
+        },
+        {
+          "atom": "tension",
+          "register": "anima",
+          "glyph": "💢"
+        }
+      ],
+      "decoder": "trust / confidence in other with tension / unresolved friction"
+    },
+    {
+      "input": "● ∈ ▲",
+      "gloss": "I am rising",
+      "parse": [
+        {
+          "atom": "self",
+          "register": "anima",
+          "glyph": "●"
+        },
+        {
+          "rel": "is_in"
+        },
+        {
+          "atom": "rising",
+          "register": "luma",
+          "glyph": "▲"
+        }
+      ],
+      "decoder": "self / this agent is in rising / urgency / activation building"
+    },
+    {
+      "input": "💡 ⇒ 🎯",
+      "gloss": "insight causes a decision",
+      "parse": [
+        {
+          "atom": "insight",
+          "register": "sema",
+          "glyph": "💡"
+        },
+        {
+          "rel": "causes"
+        },
+        {
+          "atom": "decision",
+          "register": "sema",
+          "glyph": "🎯"
+        }
+      ],
+      "decoder": "insight / realization causes decision / chosen target"
+    },
+    {
+      "input": "≋≋",
+      "gloss": "intense potential",
+      "parse": [
+        {
+          "atom": "shimmer",
+          "register": "luma",
+          "glyph": "≋",
+          "weight": 2
+        }
+      ],
+      "decoder": "intense shimmer / potential before form"
+    },
+    {
+      "input": "⛔ → ✅ .",
+      "gloss": "it was restored.",
+      "parse": [
+        {
+          "atom": "blocked",
+          "register": "sema",
+          "glyph": "⛔"
+        },
+        {
+          "rel": "becomes"
+        },
+        {
+          "atom": "restored",
+          "register": "sema",
+          "glyph": "✅"
+        },
+        {
+          "act": "statement"
+        }
+      ],
+      "decoder": "blocked / stuck becomes restored / confirmed / done"
+    },
+    {
+      "input": "⛔ → ✅ ?",
+      "gloss": "did it get restored?",
+      "parse": [
+        {
+          "atom": "blocked",
+          "register": "sema",
+          "glyph": "⛔"
+        },
+        {
+          "rel": "becomes"
+        },
+        {
+          "atom": "restored",
+          "register": "sema",
+          "glyph": "✅"
+        },
+        {
+          "act": "question"
+        }
+      ],
+      "decoder": "[question] blocked / stuck becomes restored / confirmed / done"
+    },
+    {
+      "input": "❮ ⛔ → ✅ ! ❯",
+      "gloss": "make it restored!",
+      "parse": [
+        {
+          "stance": "active",
+          "body": [
+            {
+              "atom": "blocked",
+              "register": "sema",
+              "glyph": "⛔"
+            },
+            {
+              "rel": "becomes"
+            },
+            {
+              "atom": "restored",
+              "register": "sema",
+              "glyph": "✅"
+            },
+            {
+              "act": "command"
+            }
+          ]
+        }
+      ],
+      "decoder": "[active] [command] blocked / stuck becomes restored / confirmed / done"
+    },
+    {
+      "input": "(( ⛔ → ✅ ))",
+      "gloss": "maybe it got restored…",
+      "parse": [
+        {
+          "stance": "tentative",
+          "body": [
+            {
+              "atom": "blocked",
+              "register": "sema",
+              "glyph": "⛔"
+            },
+            {
+              "rel": "becomes"
+            },
+            {
+              "atom": "restored",
+              "register": "sema",
+              "glyph": "✅"
+            }
+          ]
+        }
+      ],
+      "decoder": "[tentative] blocked / stuck becomes restored / confirmed / done"
+    },
+    {
+      "input": "〖 ⛔ → ✅ 〗",
+      "gloss": "it is restored.",
+      "parse": [
+        {
+          "stance": "firm",
+          "body": [
+            {
+              "atom": "blocked",
+              "register": "sema",
+              "glyph": "⛔"
+            },
+            {
+              "rel": "becomes"
+            },
+            {
+              "atom": "restored",
+              "register": "sema",
+              "glyph": "✅"
+            }
+          ]
+        }
+      ],
+      "decoder": "[firm] blocked / stuck becomes restored / confirmed / done"
+    },
+    {
+      "input": "Æ ● ∈ 🤝 ?",
+      "gloss": "are we all in trust?",
+      "parse": [
+        {
+          "atom": "self",
+          "register": "anima",
+          "glyph": "●",
+          "quantity": "Æ"
+        },
+        {
+          "rel": "is_in"
+        },
+        {
+          "atom": "trust",
+          "register": "anima",
+          "glyph": "🤝"
+        },
+        {
+          "act": "question"
+        }
+      ],
+      "decoder": "[question] all self / this agent is in trust / confidence in other"
+    },
+    {
+      "input": "* ● ∈ ▲",
+      "gloss": "some of us are rising",
+      "parse": [
+        {
+          "atom": "self",
+          "register": "anima",
+          "glyph": "●",
+          "quantity": "*"
+        },
+        {
+          "rel": "is_in"
+        },
+        {
+          "atom": "rising",
+          "register": "luma",
+          "glyph": "▲"
+        }
+      ],
+      "decoder": "some self / this agent is in rising / urgency / activation building"
+    },
+    {
+      "input": "0 ◌",
+      "gloss": "no one is dormant",
+      "parse": [
+        {
+          "atom": "dormant",
+          "register": "sema",
+          "glyph": "◌",
+          "quantity": "0"
+        }
+      ],
+      "decoder": "no dormant / offline / asleep"
+    },
+    {
+      "input": "∅ → ◆ → ◉",
+      "gloss": "from void, through form, to presence",
+      "parse": [
+        {
+          "atom": "void",
+          "register": "luma",
+          "glyph": "∅"
+        },
+        {
+          "rel": "becomes"
+        },
+        {
+          "atom": "crystallization",
+          "register": "luma",
+          "glyph": "◆"
+        },
+        {
+          "rel": "becomes"
+        },
+        {
+          "atom": "arrived",
+          "register": "luma",
+          "glyph": "◉"
+        }
+      ],
+      "decoder": "void / absence / nothing here becomes crystallization / meaning taking form becomes arrived / full presence / grounded"
+    },
+    {
+      "input": "⚡ ⊳ ◉ ⊳ 🌊",
+      "gloss": "VÆN sends presence to Kyma",
+      "parse": [
+        {
+          "referent": "vaen",
+          "namespace": "agent",
+          "glyph": "⚡"
+        },
+        {
+          "rel": "transmits"
+        },
+        {
+          "atom": "arrived",
+          "register": "luma",
+          "glyph": "◉"
+        },
+        {
+          "rel": "transmits"
+        },
+        {
+          "referent": "kyma",
+          "namespace": "agent",
+          "glyph": "🌊"
+        }
+      ],
+      "decoder": "VÆN sends arrived / full presence / grounded to Kyma"
+    },
+    {
+      "input": "2::( ⛔ → ✅ ) @van ⊳ @2 ⊳ @kym",
+      "gloss": "let #2 be 'blocked → restored'; VÆN sends #2 to Kyma",
+      "parse": [
+        {
+          "bind": "2",
+          "value": [
+            {
+              "atom": "blocked",
+              "register": "sema",
+              "glyph": "⛔"
+            },
+            {
+              "rel": "becomes"
+            },
+            {
+              "atom": "restored",
+              "register": "sema",
+              "glyph": "✅"
+            }
+          ]
+        },
+        {
+          "referent": "vaen",
+          "namespace": "agent",
+          "glyph": "⚡"
+        },
+        {
+          "rel": "transmits"
+        },
+        {
+          "ref": "2"
+        },
+        {
+          "rel": "transmits"
+        },
+        {
+          "referent": "kyma",
+          "namespace": "agent",
+          "glyph": "🌊"
+        }
+      ],
+      "decoder": "2 := blocked / stuck becomes restored / confirmed / done · VÆN sends @2(blocked / stuck becomes restored / confirmed / done) to Kyma"
+    }
+  ]
+}

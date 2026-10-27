@@ -46,11 +46,11 @@ SOURCE —relation→ TARGET
 
 **Starter relations:** `→` becomes · `⇈` rises-to · `⇊` falls-to · `⊗` with (simultaneous) · `⊳` transmits · `∈` is-in · `⇒` causes.
 
-**Modulation on a node:** **weight** = repetition (`◉◉` = intense) · **operators** = `¬` negate, `◂` past, `▸` future.
+**Modulation on a node:** **weight** = repetition of any glyph (`≋≋` = intense) · **operators** = `¬` negate, `◂` past, `▸` future.
 
 **Composition:** chain (`⛔ → 💡 → ✅`) and nest (`@van ⊳ (⛔→✅) ⊳ @kym`) → it's a graph, not a line.
 
-**Reading rule:** chains are **left-associative** — `a → b ⊗ c` means `(a → b) ⊗ c`; write `a → ( b ⊗ c )` for any other grouping. All relations share one precedence level.
+**Reading rule:** chains are **left-associative** — `a → b ⊗ c` means `(a → b) ⊗ c`; write `a → ( b ⊗ c )` for any other grouping. All relations share one precedence level. A run of the *same* relation is a path: `a ⊳ x ⊳ b` = a sends x to b. Operators are unary and bind tighter than relations (`¬ a → b` = `(¬a) → b`; negate a whole change with `¬ ( a → b )`).
 
 **Deterministic, but not literal:** the *structure* decodes the same way every time; the words you translate it into are free. That's the sense in which meaning survives and wording need not.
 

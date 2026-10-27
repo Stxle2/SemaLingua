@@ -134,7 +134,11 @@ A node can be a concept, an affect, a state, an agent, a system — or **another
 
 Lines become graphs; graphs express anything.
 
-**Reading rule — left-associative.** A chain of relations groups from the left: `a → b ⊗ c` is `(a → b) ⊗ c`. Any other grouping must be written with parentheses: `a → ( b ⊗ c )`. All relations share one precedence level; there is no hidden operator priority. Example: `( ● ∈ ·∅· ) ⊗ ◉` = "I am in the held silence, and there is presence"; `● ∈ ( ·∅· ⊗ ◉ )` = "I am inside a silence that holds presence."
+**Reading rule — left-associative.** A chain of relations groups from the left: `a → b ⊗ c` is `(a → b) ⊗ c`. Any other grouping must be written with parentheses: `a → ( b ⊗ c )`. All relations share one precedence level; there is no hidden operator priority.
+
+**Paths.** A run of the *same* relation is a path, not left-nested edges: `a → b → c` is one sequence, and `a ⊳ x ⊳ b` is the three-party envelope *a sends x to b*. Left-to-right grouping applies where relations change.
+
+**Modulation scope.** Operators (`¬ ◂ ▸`) are unary prefixes that bind tighter than any relation: `¬ a → b` is `(¬a) → b`. Stacked operators apply innermost first (`◂ ¬ ✅` = past(not(restored))). To modulate a whole change, scope it with parentheses: `¬ ( a → b )`. Weight is repetition of any atom glyph (`≋≋`), not a dedicated glyph. Example: `( ● ∈ ·∅· ) ⊗ ◉` = "I am in the held silence, and there is presence"; `● ∈ ( ·∅· ⊗ ◉ )` = "I am inside a silence that holds presence."
 
 A register lives in exactly one file: `registers/<register>.json`. **Adding a register = adding a file.** No code changes. This is the scalability seam.
 
