@@ -1,6 +1,6 @@
 {
   "name": "SemaLingua",
-  "build": "d4a9b7b",
+  "build": "363e490",
   "date": "2026-10-27",
   "rules": {
     "primitive": "SOURCE —relation→ TARGET (a typed, directed edge)",
