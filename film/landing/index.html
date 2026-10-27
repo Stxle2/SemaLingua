@@ -59,6 +59,10 @@
   .notify-msg.show{opacity:1}
   .brand{position:fixed;bottom:22px;left:0;right:0;text-align:center;font-size:12px;
          letter-spacing:6px;color:#9aa6bd;text-shadow:0 2px 8px #000}
+  .codexlink{position:fixed;bottom:20px;left:22px;color:#5b657b;font-size:12px;letter-spacing:1.5px;
+         text-decoration:none;z-index:10;transition:color .3s;text-shadow:0 2px 8px #000}
+  .codexlink:hover{color:var(--gold)}
+  @media(max-width:620px){.codexlink{display:none}}
   .sound{position:fixed;top:18px;right:18px;width:46px;height:46px;border-radius:50%;z-index:10;
          display:none;align-items:center;justify-content:center;cursor:pointer;
          background:rgba(10,15,26,.5);border:1px solid #2a3346;color:#cdd5e3;
@@ -94,6 +98,7 @@
     <div class="notify-msg" id="notify-msg"></div>
   </div>
   <div class="brand">AD ASTRA &nbsp;|&nbsp; CELESTIA</div>
+  <a class="codexlink" href="/language.html">every glyph means something ↗</a>
   <audio id="bgm" loop preload="auto"></audio>
   <button id="sound" class="sound" type="button" aria-label="toggle sound" title="sound on / off">
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"

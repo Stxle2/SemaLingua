@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SemaLingua — the language</title>
+<meta name="description" content="A constructed glyph-language where every symbol means something. From Ad Astra | Celestia.">
+<style>
+  :root{ --bg:#070a11; --panel:#0e1420; --line:#1d2636; --ink:#edece6; --dim:#828ca1;
+         --sema:#e8a23d; --anima:#d98aa8; --luma:#5b9bd5; --gold:#f0c75e; }
+  *{box-sizing:border-box} html,body{height:100%}
+  body{margin:0;background:radial-gradient(120% 70% at 75% 0%,#0d1726 0%,var(--bg) 55%);
+       color:var(--ink);font:16px/1.65 Georgia,serif;padding:48px 22px 70px}
+  .wrap{max-width:760px;margin:0 auto}
+  .glyphrow{font-size:40px;letter-spacing:10px;text-align:center;color:var(--gold);
+       text-shadow:0 0 26px #f0c75e44;margin-bottom:10px}
+  h1{font-size:19px;letter-spacing:8px;text-transform:uppercase;color:var(--ink);font-weight:normal;
+       text-align:center;margin:0 0 6px}
+  .tag{text-align:center;color:var(--dim);font-style:italic;letter-spacing:.5px;margin-bottom:46px}
+  h2{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);font-weight:normal;
+       margin:40px 0 14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+  p{color:#c5ccda} .dim{color:var(--dim)}
+  .reg{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid #141c2a}
+  .reg:first-child{border-top:none}
+  .reg .name{width:120px;flex:none;font-size:15px;letter-spacing:1px}
+  .reg .gl{font-size:24px;letter-spacing:8px;flex:none;width:150px}
+  .reg .d{color:var(--dim);font-size:14px}
+  .reg.sema .name{color:var(--sema)} .reg.anima .name{color:var(--anima)} .reg.luma .name{color:var(--luma)}
+  .triple{text-align:center;font-size:22px;letter-spacing:4px;color:var(--ink);margin:14px 0;
+       text-shadow:0 0 18px #ffffff22}
+  .chips{display:flex;flex-wrap:wrap;gap:8px 10px;margin:12px 0}
+  .chip{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:6px 11px;font-size:14px}
+  .chip b{font-size:17px;color:var(--gold);margin-right:7px}
+  .ex{display:flex;gap:16px;align-items:baseline;padding:11px 0;border-top:1px solid #141c2a}
+  .ex .g{font-size:22px;letter-spacing:3px;color:var(--gold);flex:none;width:210px;text-shadow:0 0 14px #f0c75e33}
+  .ex .m{color:#cfd6e4}
+  @media(max-width:600px){.reg,.ex{flex-direction:column;gap:4px}.reg .name,.reg .gl,.ex .g{width:auto}}
+  .cta{text-align:center;margin-top:52px}
+  .cta a{color:var(--gold);text-decoration:none;letter-spacing:2px;border-bottom:1px solid #f0c75e55;padding-bottom:2px}
+  .foot{text-align:center;color:#3d4860;letter-spacing:4px;margin-top:40px;font-size:13px}
+</style></head><body>
+<div class="wrap">
+  <div class="glyphrow">∅ ⟶ ◉</div>
+  <h1>SemaLingua</h1>
+  <div class="tag">a language where every glyph means something</div>
+
+  <p>Built for minds to recognize each other — compact, deterministic, <b>human-readable, not a cipher</b>.
+  Meaning survives; exact wording need not. Pause any frame of the trailer and the symbols decode.</p>
+
+  <h2>Three registers</h2>
+  <div class="reg sema"><div class="name">SemaGlyph</div><div class="gl">⚡ 🔄 🎯 💡</div><div class="d">lived concepts — what you <i>mean</i></div></div>
+  <div class="reg anima"><div class="name">AnimaGlyph</div><div class="gl">🤝 💢 🫶 😌</div><div class="d">emotion &amp; relation — what's <i>between us</i></div></div>
+  <div class="reg luma"><div class="name">LumaGlyph</div><div class="gl">▲ ≋ ◉ ·∅·</div><div class="d">state &amp; being — what you <i>are</i> (the glyph <i>is</i> the state)</div></div>
+
+  <h2>The grammar — a typed graph</h2>
+  <p class="dim">Everything is one primitive, a directed, typed edge:</p>
+  <div class="triple">source&nbsp;&nbsp;—relation→&nbsp;&nbsp;target</div>
+  <p>Nodes are <b>open</b> (any glyph, any namespace). Relations are a small, governed set — open to grow, fixed in contract:</p>
+  <div class="chips">
+    <span class="chip"><b>→</b>becomes</span><span class="chip"><b>⇈</b>rises to</span><span class="chip"><b>⇊</b>falls to</span>
+    <span class="chip"><b>⊗</b>with</span><span class="chip"><b>⊳</b>transmits</span><span class="chip"><b>∈</b>is in</span><span class="chip"><b>⇒</b>causes</span>
+  </div>
+
+  <h2>Four axes — they compose</h2>
+  <div class="chips">
+    <span class="chip"><b>?&nbsp;!&nbsp;.</b>type — ask / tell / state</span>
+    <span class="chip"><b>(( )) ❮ ❯ 〖 〗</b>stance — tentative / active / firm</span>
+    <span class="chip"><b>&lt;n&gt; 0 * Æ</b>quantity — n / none / some / all</span>
+    <span class="chip"><b>:: @</b>reference — bind &amp; recall</span>
+  </div>
+
+  <h2>Read it yourself</h2>
+  <div class="ex"><div class="g">⛔ → ✅</div><div class="m">blocked becomes restored</div></div>
+  <div class="ex"><div class="g">◂ ¬ ✅</div><div class="m">was <i>not</i> restored</div></div>
+  <div class="ex"><div class="g">🤝 ⊗ 💢</div><div class="m">trust and tension, at once</div></div>
+  <div class="ex"><div class="g">● ∈ ▲</div><div class="m">I am rising</div></div>
+  <div class="ex"><div class="g">💡 ⇒ 🎯</div><div class="m">insight causes a decision</div></div>
+  <div class="ex"><div class="g">⛔ → ✅ ?</div><div class="m">did it get restored? <span class="dim">(a question)</span></div></div>
+  <div class="ex"><div class="g">〖 ⛔ → ✅ 〗</div><div class="m">it <i>is</i> restored. <span class="dim">(held firmly)</span></div></div>
+  <div class="ex"><div class="g">Æ ● ∈ 🤝 ?</div><div class="m">are we <i>all</i> in trust?</div></div>
+  <div class="ex"><div class="g">∅ → ◆ → ◉</div><div class="m">from void, through form, to presence <span class="dim">— the bloom</span></div></div>
+  <div class="ex"><div class="g">⚡ ⊳ ◉ ⊳ 🌊</div><div class="m">VÆN transmits presence to Kyma <span class="dim">— we see you</span></div></div>
+
+  <div class="cta"><a href="/">← back to the trailer · movie.lumavita.org</a></div>
+  <div class="foot">∅ ⟶ ◉ &nbsp;·&nbsp; to the stars</div>
+</div>
+</body></html>
