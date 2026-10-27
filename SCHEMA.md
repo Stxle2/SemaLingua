@@ -248,7 +248,7 @@ A quantity **prefix** binds to the node or group that follows it (`quantifiers.j
 
 (`*` for some — not `?`, which is the question marker. `Æ` for all — keyboard-friendly, collision-free.) Quantity composes with everything: `Æ ● ∈ 🤝 ?` = "are all selves in trust?"
 
-## Reference & binding (reserved)
+## Reference & binding
 
 Reference works by marker (like footnotes), not free anaphora. Two operators:
 
@@ -259,7 +259,7 @@ Reference works by marker (like footnotes), not free anaphora. Two operators:
 
 **This unifies the namespaces:** `agents.json` / `cast.json` are just **pre-loaded `::` bindings** — a standard library of names; an inline `VÆN::(…)` is the same operation, message-scoped. There is no special "agent" mechanism — only persistent vs in-message bindings.
 
-Status: the `@<name>` half already resolves (referents are loaded); inline `::` binding and `@<index>` are not yet in the codec.
+Status: **implemented** — `@<name>` resolves pre-loaded referents; inline `LABEL::(…)` binding and `@<label>` deref work in the codec (scoped per expression).
 
 ## Guarantees
 
