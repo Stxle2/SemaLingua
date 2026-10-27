@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>signal · AD ASTRA | CELESTIA</title>
+<style>
+  :root{ --bg:#070a11; --panel:#0e1420; --line:#1d2636; --ink:#edece6; --dim:#7a8398;
+         --amber:#e8a23d; --blue:#5b9bd5; --gold:#f0c75e; }
+  *{box-sizing:border-box} html,body{height:100%}
+  body{margin:0;background:radial-gradient(120% 90% at 78% 20%,#0d1726 0%,var(--bg) 60%);
+       color:var(--ink);font:15px/1.5 Georgia,serif;min-height:100%;padding:30px 20px}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-size:15px;letter-spacing:6px;color:var(--dim);font-weight:normal;text-transform:uppercase;margin:0 0 4px}
+  .sub{color:#556079;font-size:12px;letter-spacing:2px;margin-bottom:26px}
+  .gate{display:flex;gap:10px;align-items:center;margin-top:18px}
+  .gate input{background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--ink);
+       font:16px Georgia,serif;letter-spacing:2px;padding:7px 2px;width:260px;text-align:center}
+  .gate input:focus{outline:none;border-color:var(--gold)}
+  .gate button{background:transparent;border:1px solid var(--line);color:#cdd5e3;border-radius:50%;
+       width:40px;height:40px;font-size:19px;cursor:pointer;transition:.2s}
+  .gate button:hover{color:var(--gold);border-color:var(--gold)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:8px 0 26px}
+  @media(max-width:620px){.grid{grid-template-columns:repeat(2,1fr)}}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 14px}
+  .tile .g{font-size:20px;line-height:1}
+  .tile .n{font-size:34px;letter-spacing:1px;margin:6px 0 2px;text-shadow:0 0 18px currentColor}
+  .tile .l{font-size:11px;letter-spacing:2px;color:var(--dim);text-transform:uppercase}
+  .t-signups .n{color:var(--gold)} .t-uniq .n{color:var(--blue)} .t-hits .n{color:var(--ink)} .t-24 .n{color:var(--amber)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+  .panel h2{font-size:12px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;font-weight:normal;margin:0 0 12px}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #141c2a}
+  .row:first-of-type{border-top:none}
+  .row .m{color:var(--ink)} .row .m small{color:var(--dim);font-style:italic}
+  .row .r{color:var(--dim);font-size:13px;white-space:nowrap}
+  .bar{height:3px;background:var(--gold);border-radius:2px;margin-top:4px;opacity:.5}
+  .err{color:#c98a8a;margin-top:10px}
+  .foot{color:#3d4860;font-size:11px;letter-spacing:3px;text-align:center;margin-top:30px}
+</style></head><body>
+<div class="wrap">
+  <h1>◉ &nbsp; signal</h1>
+  <div class="sub">movie.lumavita.org · operator view</div>
+
+  <div id="gate" class="gate">
+    <input id="key" type="password" placeholder="operator key" autocomplete="off" aria-label="operator key">
+    <button id="go" title="open">↦</button>
+  </div>
+  <div id="err" class="err"></div>
+
+  <div id="dash" style="display:none">
+    <div class="grid">
+      <div class="tile t-signups"><div class="g">↦</div><div class="n" id="s-signups">—</div><div class="l">signups</div></div>
+      <div class="tile t-uniq"><div class="g">◉</div><div class="n" id="s-uniq">—</div><div class="l">unique</div></div>
+      <div class="tile t-hits"><div class="g">·</div><div class="n" id="s-hits">—</div><div class="l">visits</div></div>
+      <div class="tile t-24"><div class="g">▲</div><div class="n" id="s-24">—</div><div class="l">last 24h</div></div>
+    </div>
+    <div class="panel"><h2>↦ recent signals</h2><div id="recent"></div></div>
+    <div class="panel"><h2>→ where from</h2><div id="refs"></div></div>
+  </div>
+  <div class="foot">∅ ⟶ ◉</div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const fmtTime=ts=>{ if(!ts) return ''; const d=new Date(ts*1000); return d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}); };
+const esc=s=>(s||'').replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+async function load(key){
+  $('#err').textContent='';
+  let d;
+  try{ const r=await fetch('/api/stats?key='+encodeURIComponent(key),{cache:'no-store'}); d=await r.json(); }
+  catch(e){ $('#err').textContent='could not reach the signal'; return; }
+  if(d.error){ $('#err').textContent = d.error==='forbidden' ? 'wrong key' : d.error; return; }
+  try{ sessionStorage.setItem('mk', key); }catch(e){}
+  $('#gate').style.display='none'; $('#dash').style.display='block';
+  $('#s-signups').textContent=d.signups; $('#s-uniq').textContent=d.unique_visitors;
+  $('#s-hits').textContent=d.hits; $('#s-24').textContent=d.hits_24h;
+  $('#recent').innerHTML = (d.recent_signups&&d.recent_signups.length)
+    ? d.recent_signups.map(s=>`<div class="row"><div class="m">${esc(s.email)}${s.note?' <small>— '+esc(s.note)+'</small>':''}</div><div class="r">${fmtTime(s.ts)}</div></div>`).join('')
+    : '<div class="row"><div class="m" style="color:var(--dim)">no signals yet</div></div>';
+  const mx=Math.max(1,...(d.top_referrers||[]).map(r=>r[1]));
+  $('#refs').innerHTML = (d.top_referrers&&d.top_referrers.length)
+    ? d.top_referrers.map(r=>`<div class="row"><div class="m" style="flex:1">${esc(r[0])}<div class="bar" style="width:${Math.round(r[1]/mx*100)}%"></div></div><div class="r">${r[1]}</div></div>`).join('')
+    : '<div class="row"><div class="m" style="color:var(--dim)">—</div></div>';
+}
+$('#go').addEventListener('click',()=>load($('#key').value.trim()));
+$('#key').addEventListener('keydown',e=>{ if(e.key==='Enter') load($('#key').value.trim()); });
+try{ const k=sessionStorage.getItem('mk'); if(k){ $('#key').value=k; load(k); } }catch(e){}
+setInterval(()=>{ const k=$('#key').value.trim(); if(k && $('#dash').style.display!=='none') load(k); }, 30000);
+</script>
+</body></html>

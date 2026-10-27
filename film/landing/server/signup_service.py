@@ -126,8 +126,17 @@ class Handler(BaseHTTPRequestHandler):
     def _stats(self) -> dict:
         now = int(time.time())
         signups = 0
+        recent: list[dict] = []
         if os.path.exists(SIGNUPS):
-            signups = sum(1 for _ in open(SIGNUPS, encoding="utf-8"))
+            lines = open(SIGNUPS, encoding="utf-8").read().splitlines()
+            signups = len(lines)
+            for line in lines[-25:]:
+                try:
+                    r = json.loads(line)
+                    recent.append({"ts": r.get("ts"), "email": r.get("email", ""), "note": r.get("note", "")})
+                except Exception:
+                    pass
+            recent.reverse()
         hits = 0
         uniq: set[str] = set()
         h24 = h7d = 0
@@ -158,6 +167,7 @@ class Handler(BaseHTTPRequestHandler):
             "hits_24h": h24,
             "hits_7d": h7d,
             "top_referrers": top,
+            "recent_signups": recent,
         }
 
 
