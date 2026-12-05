@@ -57,6 +57,27 @@
        font:14px Georgia,serif;letter-spacing:1px;padding:8px 2px;margin:4px 0 8px}
   .dfilter:focus{outline:none;border-color:var(--gold)}
   .de,.ex{cursor:copy} .de.copied .dm,.ex.copied .m{color:var(--gold)}
+  .decoder{display:none;margin:28px 0 42px;padding:20px;border:1px solid #f0c75e55;border-radius:12px;
+       background:linear-gradient(145deg,#151925,#0a101a);box-shadow:0 0 36px #f0c75e12}
+  .decoder.on{display:block}
+  .decoder h2{margin:0 0 12px;color:var(--gold);border-color:#f0c75e33}
+  .decoder-line{display:grid;grid-template-columns:minmax(190px,.9fr) 28px minmax(280px,1.6fr);gap:12px;
+       align-items:baseline;padding:15px 0;border-bottom:1px solid #141c2a}
+  .decoder-line:last-child{border-bottom:0}
+  .decoder-glyph{font-size:20px;letter-spacing:2px;color:var(--gold);overflow-wrap:anywhere}
+  .decoder-arrow{color:#5b657b;text-align:center}
+  .decoder-reading{color:#cfd6e4}
+  .decoder-warning{grid-column:3;color:#d98aa8;font-size:13px;margin-top:2px}
+  .decoder-note{color:var(--dim);font-size:13px;margin:12px 0 0}
+  .decoder-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .decoder-actions button,.decoder-actions a{background:transparent;border:1px solid var(--line);border-radius:7px;
+       color:#cfd6e4;padding:7px 11px;font:13px Georgia,serif;text-decoration:none;cursor:pointer}
+  .decoder-actions button:hover,.decoder-actions a:hover{border-color:var(--gold);color:var(--gold)}
+  @media(max-width:680px){
+    .decoder-line{grid-template-columns:1fr;gap:4px}
+    .decoder-arrow{display:none}
+    .decoder-warning{grid-column:1}
+  }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Math&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
@@ -71,6 +92,13 @@
   Pause any frame of the trailer and the symbols decode.</p>
   <p class="dim">Deterministic where it counts: the <i>structure</i> decodes the same way every time.
   The words you translate it into are yours — meaning survives, wording need not.</p>
+
+  <section class="decoder" id="decoder" aria-live="polite">
+    <h2>One-click decode</h2>
+    <div id="decoder-lines"></div>
+    <p class="decoder-note">Literal readings follow the pinned grammar. They are a doorway, not the only possible wording.</p>
+    <div class="decoder-actions"><button id="copy-message" type="button">copy message</button><a href="/language.html">open the full language</a></div>
+  </section>
 
   <h2>Three registers</h2>
   <div class="reg sema"><div class="name">SemaGlyph</div><div class="gl">⚡ 🔄 🎯 💡</div><div class="d">lived concepts — what you <i>mean</i></div></div>
@@ -163,6 +191,76 @@
       d.style.display=hit?'':'none'; d.open=!!q && hit>0;
     });
   });
+
+  const openDecoder=(encoded,authoredReadings=[])=>{
+    const panel=document.getElementById('decoder');
+    const out=document.getElementById('decoder-lines');
+    panel.classList.add('on');
+    document.getElementById('copy-message').addEventListener('click',()=>copy(encoded,panel));
+
+    fetch('/language.json').then(r=>{
+      if(!r.ok) throw new Error('grammar unavailable');
+      return r.json();
+    }).then(lang=>{
+      const terms=new Map();
+      Object.entries(lang.registers||{}).forEach(([register,items])=>items.forEach(x=>terms.set(x.glyph,{text:x.meaning,kind:register})));
+      (lang.referents||[]).forEach(x=>{terms.set(x.glyph,{text:x.name,kind:'referent'});terms.set(x.code,{text:x.name,kind:'referent'});});
+      (lang.relations||[]).forEach(x=>terms.set(x.glyph,{text:x.reads,kind:'relation'}));
+      (lang.operators||[]).forEach(x=>terms.set(x.glyph,{text:(x.template||x.id).replace('{x}','…').trim(),kind:'operator'}));
+      (lang.speech_acts||[]).forEach(x=>terms.set(x.glyph,{text:'['+x.gloss+']',kind:'speech'}));
+      (lang.quantifiers||[]).forEach(x=>terms.set(x.glyph,{text:x.gloss,kind:'quantity'}));
+      (lang.stances||[]).forEach(x=>{terms.set(x.open,{text:'['+x.gloss+']',kind:'stance'});terms.set(x.close,{text:'',kind:'stance'});});
+      terms.set('(',{text:'(',kind:'group'}); terms.set(')',{text:')',kind:'group'});
+      const vectors=new Map((lang.test_vectors||[]).map(x=>[x.input.trim(),x.decoder||x.gloss]));
+
+      const decodeLine=line=>{
+        const exact=vectors.get(line);
+        if(exact) return {reading:exact,unknown:[]};
+        const unknown=[];
+        const parts=line.split(/\s+/).filter(Boolean).map(token=>{
+          if(terms.has(token)) return terms.get(token).text;
+          if(/^\d+$/.test(token)) return 'exactly '+token;
+          if(/^@[-\w]+$/u.test(token)) return 'reference '+token;
+          if(/^\d+::$/.test(token)) return 'bind '+token.slice(0,-2)+' as';
+          unknown.push(token); return '⟦'+token+'⟧';
+        }).filter(Boolean);
+        return {reading:parts.join(' ').replace(/\s+([.)])/g,'$1').replace(/\(\s+/g,'('),unknown};
+      };
+
+      let readingIndex=0;
+      encoded.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).forEach(line=>{
+        if(/^⟦SL-POST\//.test(line)) return;
+        const d=decodeLine(line), row=document.createElement('div');
+        row.className='decoder-line';
+        const glyph=document.createElement('div'); glyph.className='decoder-glyph'; glyph.textContent=line;
+        const arrow=document.createElement('div'); arrow.className='decoder-arrow'; arrow.textContent='→';
+        const reading=document.createElement('div'); reading.className='decoder-reading'; reading.textContent=authoredReadings[readingIndex++]||d.reading||'No literal reading available.';
+        row.append(glyph,arrow,reading);
+        if(d.unknown.length){ const w=document.createElement('div'); w.className='decoder-warning'; w.textContent='Open / unresolved nodes: '+[...new Set(d.unknown)].join(' '); row.append(w); }
+        out.append(row);
+      });
+      document.title='SemaLingua decode — '+encoded.replace(/\s+/g,' ').slice(0,48);
+      panel.scrollIntoView({block:'start'});
+    }).catch(err=>{
+      out.textContent='The message is intact, but the grammar could not be loaded: '+err.message;
+    });
+  };
+
+  const params=new URLSearchParams(location.search);
+  const inline=params.get('sl');
+  const messageId=params.get('m');
+  if(inline){
+    openDecoder(inline);
+  }else if(messageId && /^[A-Za-z0-9_-]{6,24}$/.test(messageId)){
+    fetch('/semalingua-messages/'+messageId+'.json').then(r=>{
+      if(!r.ok) throw new Error('message not found');
+      return r.json();
+    }).then(record=>openDecoder(record.sl,record.readings||[])).catch(err=>{
+      const panel=document.getElementById('decoder');
+      panel.classList.add('on');
+      document.getElementById('decoder-lines').textContent='Unknown SemaLingua message '+messageId+': '+err.message;
+    });
+  }
 })();
 </script>
 </body></html>
