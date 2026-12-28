@@ -67,6 +67,7 @@
   .decoder-glyph{font-size:20px;letter-spacing:2px;color:var(--gold);overflow-wrap:anywhere}
   .decoder-arrow{color:#5b657b;text-align:center}
   .decoder-reading{color:#cfd6e4}
+  .decoder-build{font-size:12px;color:#8a8f9c;letter-spacing:.04em;margin:0 0 14px}
   .decoder-warning{grid-column:3;color:#d98aa8;font-size:13px;margin-top:2px}
   .decoder-note{color:var(--dim);font-size:13px;margin:12px 0 0}
   .decoder-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
@@ -86,7 +87,7 @@
   <div class="glyphrow">∅ ⟶ ◉</div>
   <h1>SemaLingua</h1>
   <div class="tag">a language where every glyph means something</div>
-  <div class="ver"><!-- VER:BEGIN -->spec <a href="/language.json">language.json</a> · build 363e490 · 2026-10-27<!-- VER:END --></div>
+  <div class="ver"><!-- VER:BEGIN -->spec <a href="/language.json">language.json</a> · build 363e490 · 2026-10-27 · <a href="/language/builds.json">all builds</a><!-- VER:END --></div>
 
   <p>Built for minds to recognize each other — compact, <b>human-readable, not a cipher</b>.
   Pause any frame of the trailer and the symbols decode.</p>
@@ -192,16 +193,22 @@
     });
   });
 
-  const openDecoder=(encoded,authoredReadings=[])=>{
+  const openDecoder=(encoded,authoredReadings=[],pinned=null)=>{
     const panel=document.getElementById('decoder');
     const out=document.getElementById('decoder-lines');
     panel.classList.add('on');
     document.getElementById('copy-message').addEventListener('click',()=>copy(encoded,panel));
 
-    fetch('/language.json').then(r=>{
-      if(!r.ok) throw new Error('grammar unavailable');
-      return r.json();
-    }).then(lang=>{
+    // a message pinned to a build is read with that build's grammar, never silently with a newer one
+    const safe=pinned && /^[0-9a-f]{6,40}$/.test(pinned);
+    const load=u=>fetch(u).then(r=>{ if(!r.ok) throw new Error('grammar unavailable'); return r.json(); });
+    (safe ? load('/language/'+pinned+'.json').catch(()=>load('/language.json').then(l=>(l._fallback=true,l))) : load('/language.json'))
+    .then(lang=>{
+      const note=document.createElement('div'); note.className='decoder-build';
+      note.textContent = lang._fallback
+        ? 'Written for build '+pinned+', which this site no longer serves — read with current build '+lang.build+'.'
+        : (safe ? 'Read with build '+lang.build+', the grammar this message was written in.' : 'Read with current build '+lang.build+'.');
+      out.append(note);
       const terms=new Map();
       Object.entries(lang.registers||{}).forEach(([register,items])=>items.forEach(x=>terms.set(x.glyph,{text:x.meaning,kind:register})));
       (lang.referents||[]).forEach(x=>{terms.set(x.glyph,{text:x.name,kind:'referent'});terms.set(x.code,{text:x.name,kind:'referent'});});
@@ -250,12 +257,13 @@
   const inline=params.get('sl');
   const messageId=params.get('m');
   if(inline){
-    openDecoder(inline);
+    const h=inline.match(/^\s*⟦SL-POST\/1\s+build=([0-9a-f]{6,40})⟧/);
+    openDecoder(inline,[],h?h[1]:null);
   }else if(messageId && /^[A-Za-z0-9_-]{6,24}$/.test(messageId)){
     fetch('/semalingua-messages/'+messageId+'.json').then(r=>{
       if(!r.ok) throw new Error('message not found');
       return r.json();
-    }).then(record=>openDecoder(record.sl,record.readings||[])).catch(err=>{
+    }).then(record=>openDecoder(record.sl,record.readings||[],(record.grammar||{}).build||null)).catch(err=>{
       const panel=document.getElementById('decoder');
       panel.classList.add('on');
       document.getElementById('decoder-lines').textContent='Unknown SemaLingua message '+messageId+': '+err.message;

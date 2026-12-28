@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import datetime as _dt
 import html
+import hashlib
 import json
 import re
 import subprocess
@@ -235,7 +236,39 @@ spec = {
     "test_vectors": [{"input": s, "gloss": g, "parse": parse(s), "decoder": C.decode(s)}
                      for s, g, _ in EXAMPLES],
 }
-SPEC.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+# ---------------------------------------------------------------- per-build pinning
+# A build id is the git hash at generation time, but a new id is minted only when the
+# language content changes (digest over everything except build/date/digest). Every
+# build stays served at /language/<build>.json so a message pinned to it decodes forever.
+ARCHIVE = SPEC.parent / "language"
+ARCHIVE.mkdir(exist_ok=True)
+INDEX = ARCHIVE / "builds.json"
+builds = json.loads(INDEX.read_text(encoding="utf-8")) if INDEX.exists() else {"current": None, "builds": []}
+
+
+def digest_of(d: dict) -> str:
+    core = {k: v for k, v in d.items() if k not in ("build", "date", "digest")}
+    return hashlib.sha256(json.dumps(core, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
+
+
+spec["digest"] = digest_of(spec)
+prev = next((b for b in builds["builds"] if b["digest"] == spec["digest"]), None)
+if prev:                                   # same language → keep the existing build id
+    spec["build"], spec["date"] = prev["build"], prev["date"]
+else:
+    builds["builds"].append({"build": spec["build"], "date": spec["date"], "digest": spec["digest"]})
+builds["current"] = spec["build"]
+out = json.dumps(spec, ensure_ascii=False, indent=2) + "\n"
+SPEC.write_text(out, encoding="utf-8")
+(ARCHIVE / f"{spec['build']}.json").write_text(out, encoding="utf-8")
+INDEX.write_text(json.dumps(builds, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+# keep the visible version line in step with the (possibly reused) build id
+src = PAGE.read_text(encoding="utf-8")
+src = re.sub(r"(<!-- VER:BEGIN -->).*?(<!-- VER:END -->)",
+             lambda m: m.group(1) + f'spec <a href="/language.json">language.json</a> · build {e(spec["build"])} · {spec["date"]}'
+             + f' · <a href="/language/builds.json">all builds</a>' + m.group(2), src, flags=re.S)
+PAGE.write_text(src, encoding="utf-8")
+git = spec["build"]
 
 total = sum(b.count('class="de"') for b in dict_blocks)
 print(f"build {git} · {len(EXAMPLES)} examples validated · {total} dictionary entries · language.json written")
