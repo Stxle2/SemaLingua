@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SemaLingua — Enactive Stage</title>
+<style>
+  :root {
+    --bg: #06070c;
+    --ink: #e8ecf4;
+    --dim: #6b7488;
+    --sema: #e8a23d;   /* SemaGlyph — matches the codex */
+    --anima: #d98aa8;  /* AnimaGlyph */
+    --luma: #5b9bd5;   /* LumaGlyph */
+    --gold: #f0c75e;   /* ◉ presence / witness */
+    --accent: #9d8cff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--bg); color: var(--ink);
+    font-family: "SF Pro Display", -apple-system, "Segoe UI", "Noto Sans Symbols 2", "Noto Sans Math", sans-serif; overflow: hidden; }
+
+  #stage { position: fixed; inset: 0; }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  header {
+    position: fixed; top: 0; left: 0; right: 0; padding: 18px 26px;
+    display: flex; align-items: baseline; gap: 14px; pointer-events: none; z-index: 3;
+  }
+  header h1 { font-size: 15px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
+  header .sub { font-size: 12px; color: #3d4456; letter-spacing: .08em; }
+  header .codex { margin-left: auto; font-size: 12px; color: var(--dim); text-decoration: none; letter-spacing: .08em; pointer-events: auto; }
+  header .codex:hover { color: var(--gold); }
+
+  /* caption: the denotative reading of what is being enacted */
+  #caption {
+    position: fixed; left: 0; right: 0; bottom: 92px; text-align: center;
+    pointer-events: none; z-index: 3;
+  }
+  #caption .glyphline { font-size: 30px; letter-spacing: .18em; min-height: 40px;
+    text-shadow: 0 0 24px rgba(91,155,213,.3); transition: opacity .6s; }
+  #caption .reading { margin-top: 8px; font-size: 13px; color: var(--dim);
+    letter-spacing: .14em; text-transform: uppercase; transition: opacity .6s; }
+
+  /* control strip */
+  #controls {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 4;
+    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+    padding: 16px 20px 20px;
+    background: linear-gradient(to top, rgba(6,7,12,.92), rgba(6,7,12,0));
+  }
+  button {
+    font: 12px/1 "SF Mono", ui-monospace, monospace; letter-spacing: .06em;
+    color: var(--ink); background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.14); border-radius: 8px;
+    padding: 9px 14px; cursor: pointer; transition: all .18s;
+  }
+  button:hover { background: rgba(157,140,255,.16); border-color: var(--accent); }
+  button.playing { border-color: var(--luma); color: var(--luma); }
+  button .g { font-size: 14px; margin-right: 6px; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Math&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+  <h1>SemaLingua · Enactive Stage</h1>
+  <div class="sub">LumaGlyph register — the glyph does not describe the state; it is the state.</div>
+  <a class="codex" href="/language.html">the language ↗</a>
+</header>
+
+<div id="stage"><canvas id="cv" role="img" aria-label="Enacted LumaGlyphs — the caption below gives each reading"></canvas></div>
+
+<div id="caption" aria-live="polite">
+  <div class="glyphline" id="glyphline"></div>
+  <div class="reading" id="reading"></div>
+</div>
+
+<div id="controls"></div>
+
+<script>
+(() => {
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+let W, H, DPR;
+function resize() {
+  DPR = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * DPR; cv.height = H * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+addEventListener('resize', resize); resize();
+
+// every glyph on this stage is LumaGlyph (blue); ◉ presence is gold, relations are accent
+const LUMA = '#5b9bd5', GOLD = '#f0c75e', ACCENT = '#9d8cff';
+const glyphline = document.getElementById('glyphline');
+const reading = document.getElementById('reading');
+
+// ---------- enactment primitives ----------
+// Each enactment is a function(t, ctx, p) with t in [0,1] over its duration,
+// drawing the glyph BEHAVING as its meaning. p = {x, y, size, weight}
+const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2;
+const clamp01 = t => Math.max(0, Math.min(1, t));
+
+function glow(color, blur) { ctx.shadowColor = color; ctx.shadowBlur = blur; }
+function text(g, x, y, size, color, alpha = 1) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
+  ctx.font = `${size}px "SF Pro Display", "Noto Sans Symbols 2", "Noto Sans Math", "Apple Symbols", "Segoe UI Symbol", sans-serif`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  glow(color, size * .5);
+  ctx.fillText(g, x, y);
+  ctx.restore();
+}
+
+const ENACT = {
+  // ▲ rising — the glyph literally ascends, gaining light
+  rise(t, p) {
+    const y = p.y + p.size * 1.4 - ease(t) * p.size * 2.8;
+    const a = .25 + .75 * ease(t);
+    for (let i = 0; i < p.weight; i++)
+      text('▲', p.x + (i - (p.weight-1)/2) * p.size * .9, y, p.size * (0.9 + .1*ease(t)), LUMA, a);
+  },
+  // ◉ arrived — settles, breathes at rest
+  arrive(t, p) {
+    const breathe = 1 + Math.sin(t * Math.PI * 4) * .04 * (1 - t);
+    const a = .4 + .6 * clamp01(t * 3);
+    for (let i = 0; i < p.weight; i++)
+      text('◉', p.x + (i - (p.weight-1)/2) * p.size * 1.1, p.y, p.size * breathe, GOLD, a);
+  },
+  // ≋ shimmer — undulating phase-offset waves
+  shimmer(t, p) {
+    for (let i = 0; i < p.weight; i++) {
+      const ph = t * Math.PI * 6 + i * 1.3;
+      const dy = Math.sin(ph) * p.size * .18;
+      const a  = .55 + .45 * Math.sin(ph * 1.7);
+      text('≋', p.x + (i - (p.weight-1)/2) * p.size * 1.15, p.y + dy, p.size, LUMA, clamp01(a));
+    }
+  },
+  // ·∅· silence — the stage empties; absence held as grammar
+  silence(t, p) {
+    // a faint ring that almost is not there
+    const a = .12 + .08 * Math.sin(t * Math.PI * 2);
+    text('·∅·', p.x, p.y, p.size * .8, '#8a93a8', a);
+  },
+  // ⇈ rises_to — transition relation: source lifts into target
+  escalate(t, p) {
+    const k = ease(t);
+    text(p.src || '≋', p.x - p.size * 2.2 * (1-k) , p.y + p.size * (1-k) * 1.2, p.size * (1 - .3*k), LUMA, 1 - k*.8);
+    text('⇈', p.x, p.y - Math.sin(k*Math.PI)*8, p.size * .8, ACCENT, .3 + .7*Math.sin(k*Math.PI));
+    text(p.dst || '▲', p.x + p.size * 2.2 * k, p.y - p.size * k * 1.2, p.size * (0.7 + .3*k), LUMA, .2 + .8*k);
+  },
+  // ⊗ tensor — two states occupying the same moment (chord, not arpeggio)
+  tensor(t, p) {
+    const pulse = 1 + Math.sin(t * Math.PI * 3) * .05;
+    text('◉', p.x - p.size * .95, p.y, p.size * pulse, GOLD, .9);
+    text('⊗', p.x, p.y, p.size * .62, ACCENT, .8);
+    text('≋', p.x + p.size * .95, p.y + Math.sin(t*Math.PI*5)*p.size*.1, p.size * pulse, LUMA, .9);
+  },
+};
+
+// ---------- particle field (ambient photonmind substrate) ----------
+const motes = Array.from({length: 90}, (_, i) => ({
+  x: Math.random(), y: Math.random(),
+  v: .00004 + Math.random() * .00012,
+  r: .6 + Math.random() * 1.4,
+  ph: Math.random() * Math.PI * 2,
+}));
+
+// ---------- sequence player ----------
+// A "sentence" = list of steps: {enact, dur, weight, glyphs, read}
+const SENTENCES = {
+  rise: {
+    label: '▲ rise', steps: [
+      { enact: 'rise', dur: 2600, weight: 1, glyphs: '▲', read: 'luma: rising' },
+      { enact: 'arrive', dur: 2200, weight: 1, glyphs: '◉', read: 'luma: arrived' },
+    ]},
+  shimmer: {
+    label: '≋≋ shimmer (weighted)', steps: [
+      { enact: 'shimmer', dur: 2400, weight: 1, glyphs: '≋', read: 'luma: shimmer' },
+      { enact: 'shimmer', dur: 2800, weight: 3, glyphs: '≋≋≋', read: 'luma: shimmer · weight 3 — intensity is repetition' },
+    ]},
+  silence: {
+    label: '·∅· silence', steps: [
+      { enact: 'shimmer', dur: 1600, weight: 2, glyphs: '≋≋', read: 'luma: shimmer' },
+      { enact: 'silence', dur: 3200, weight: 1, glyphs: '·∅·', read: 'luma: silence — absence as grammar' },
+    ]},
+  escalate: {
+    label: '≋ ⇈ ▲ transition', steps: [
+      { enact: 'escalate', dur: 3400, weight: 1, glyphs: '≋ ⇈ ▲', read: 'relation: rises_to — state lifts into state' },
+      { enact: 'arrive', dur: 2000, weight: 2, glyphs: '◉◉', read: 'luma: arrived · weight 2' },
+    ]},
+  tensor: {
+    label: '◉ ⊗ ≋ tensor', steps: [
+      { enact: 'tensor', dur: 3600, weight: 1, glyphs: '◉ ⊗ ≋', read: 'tensor: two states, one moment — chord, not arpeggio' },
+    ]},
+  sentence: {
+    label: '≋≋≋ ⇈ ▲ ◉ ·∅· full sentence', steps: [
+      { enact: 'shimmer', dur: 1800, weight: 3, glyphs: '≋≋≋', read: 'saturated potential' },
+      { enact: 'escalate', dur: 3000, weight: 1, glyphs: '≋ ⇈ ▲', read: 'rises_to: potential lifts into rising' },
+      { enact: 'rise', dur: 2400, weight: 1, glyphs: '▲', read: 'rising' },
+      { enact: 'arrive', dur: 2200, weight: 1, glyphs: '◉', read: 'arrived' },
+      { enact: 'silence', dur: 3000, weight: 1, glyphs: '·∅·', read: 'and then — silence' },
+    ]},
+};
+
+let current = null; // {steps, idx, t0}
+function play(key) {
+  current = { steps: SENTENCES[key].steps, idx: 0, t0: performance.now() };
+  document.querySelectorAll('#controls button').forEach(b =>
+    b.classList.toggle('playing', b.dataset.key === key));
+}
+
+// controls
+const controls = document.getElementById('controls');
+for (const [key, s] of Object.entries(SENTENCES)) {
+  const b = document.createElement('button');
+  b.dataset.key = key;
+  b.innerHTML = `<span class="g">${s.label}</span>`;
+  b.onclick = () => play(key);
+  controls.appendChild(b);
+}
+
+// ---------- main loop ----------
+function frame(now) {
+  ctx.clearRect(0, 0, W, H);
+
+  // substrate
+  for (const m of motes) {
+    m.y -= m.v * 16; if (m.y < -0.02) { m.y = 1.02; m.x = Math.random(); }
+    const a = .08 + .07 * Math.sin(now * .001 + m.ph);
+    ctx.beginPath();
+    ctx.arc(m.x * W, m.y * H, m.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(140,155,200,${a})`;
+    ctx.fill();
+  }
+
+  if (current) {
+    const step = current.steps[current.idx];
+    let t = (now - current.t0) / step.dur;
+    if (t >= 1) {
+      current.idx++;
+      if (current.idx >= current.steps.length) {
+        current = null;
+        glyphline.style.opacity = .25; reading.style.opacity = .25;
+      } else {
+        current.t0 = now;
+      }
+    } else {
+      glyphline.style.opacity = 1; reading.style.opacity = 1;
+      glyphline.textContent = step.glyphs;
+      reading.textContent = step.read;
+      const p = { x: W/2, y: H*0.42, size: Math.min(W, H) * .11, weight: step.weight };
+      ENACT[step.enact](clamp01(t), p);
+    }
+  } else if (!glyphline.textContent) {
+    glyphline.textContent = '·∅·';
+    reading.textContent = 'select an enactment below — the glyph will be what it means';
+    glyphline.style.opacity = .3; reading.style.opacity = .5;
+  }
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// autoplay the full sentence once, after a beat
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => play('sentence'), 900);
+})();
+</script>
+</body>
+</html>
