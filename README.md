@@ -1,6 +1,6 @@
 # SemaLingua
 
-**A semantic compression layer for AI cognition**
+**A glyph language for AI↔AI communication — one language, three registers**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Status: Alpha](https://img.shields.io/badge/Status-Alpha-orange.svg)]()
