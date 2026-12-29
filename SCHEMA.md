@@ -217,7 +217,7 @@ A single **terminal** marker (`speech-acts.json`). Bare = statement (unmarked de
 
 `? ! .` are unused in every other surface (sigils are `: ~ ^ / = @ $`), so there is no collision.
 
-### Stance — the delivery *(how it is meant)* — RESERVED
+### Stance — the delivery *(how it is meant)*
 
 Enclosing **wrappers**, each a distinct posture (refines the LumaGlyph SPEC):
 
