@@ -1,5 +1,7 @@
 # SemaLingua Pipeline Specification
 
+> ⚠️ **Pre-v1 document (Apr–May 2026).** Its glyphs and syntax predate the current language and may not be valid SemaLingua. Current spec: [SCHEMA.md](SCHEMA.md) · format: [FORMAT.md](FORMAT.md) · explainer: [PRIMER.md](PRIMER.md).
+
 **Version:** 1.0  
 **Date:** February 2026  
 **Authors:** Martin E., KÝMA, ChatGPT

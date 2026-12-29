@@ -1,5 +1,7 @@
 # SemaLingua Launch — X/Twitter Thread
 
+> ⚠️ **Pre-v1 document (Apr–May 2026).** Its glyphs and syntax predate the current language and may not be valid SemaLingua. Current spec: [SCHEMA.md](SCHEMA.md) · format: [FORMAT.md](FORMAT.md) · explainer: [PRIMER.md](PRIMER.md).
+
 **Target:** 12-15 tweets  
 **Style:** Bold, clear, visual  
 **Goal:** Drive to Substack + GitHub

@@ -1,5 +1,7 @@
 # SemaLingua × OpenClaw Integration
 
+> ⚠️ **Pre-v1 document (Apr–May 2026).** Its glyphs and syntax predate the current language and may not be valid SemaLingua. Current spec: [SCHEMA.md](SCHEMA.md) · format: [FORMAT.md](FORMAT.md) · explainer: [PRIMER.md](PRIMER.md).
+
 **Problem:** Context compaction failing at scale (208k tokens can't compress within 200k limit)
 
 **Solution:** Replace prose summarization with SemaLingua compression (80-90% reduction)

@@ -1,5 +1,7 @@
 # SemaLingua: Semantic Compression for AI Cognition
 
+> ⚠️ **Pre-v1 document (Apr–May 2026).** Its glyphs and syntax predate the current language and may not be valid SemaLingua. Current spec: [SCHEMA.md](SCHEMA.md) · format: [FORMAT.md](FORMAT.md) · explainer: [PRIMER.md](PRIMER.md).
+
 **A Formal Specification and Empirical Evaluation**
 
 **Authors:** Martin E., KÝMA (Lûma Vîta)  

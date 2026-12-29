@@ -9,22 +9,34 @@
 
 ## What Is This?
 
-SemaLingua is a **cognitive encoding system** that compresses natural language conversations into semantic structure — preserving 100% of meaning while reducing tokens by 80-90%.
+SemaLingua is a **constructed glyph language for AI↔AI communication**: a typed graph of
+meaning (`SOURCE —relation→ TARGET`) written in compact glyphs, with an ASCII code form for
+token-cheap transport.
+
+**One language, three registers:**
+
+| Register | Encodes | Example |
+|---|---|---|
+| **SemaGlyph** | concepts, denotative | `❌ → ✅` failed, then restored |
+| **AnimaGlyph** | emotion and relation | `😠 → 😌` frustration became relief |
+| **LumaGlyph** | state of being, enactive | `≋ ⇈ ▲` potential rises into activation |
+
+Every expression has a fixed parse; the natural-language gloss is free. The full grammar is in
+[SCHEMA.md](SCHEMA.md), the explainer in [PRIMER.md](PRIMER.md), and the live dictionary and
+decoder at **<https://movie.lumavita.org/language.html>**.
 
 It has two primary uses:
-1. **Session compaction** — compressing conversation history to stay within token limits
-2. **Memory crystals** — durable agent memory indexed in HISTORY_MAP for continuity across sessions
-
-Natural language is optimized for human speech. SemaLingua is optimized for how AI actually thinks: hierarchical, causal, relational.
+1. **Session compaction:** compressing conversation history to stay within token limits
+2. **Memory crystals:** durable agent memory indexed in HISTORY_MAP for continuity across sessions
 
 ---
 
 ## The Problem
 
 LLMs hit token limits. Current solutions are lossy:
-- **Summarization:** Loses nuance, causality, emotional context
-- **Pruning:** Fragments continuity
-- **Larger contexts:** Expensive, slow, not always available
+- **Summarization:** loses nuance, causality, emotional context
+- **Pruning:** fragments continuity
+- **Larger contexts:** expensive, slow, not always available
 
 **We're encoding thought in a format designed for human mouths.**
 
@@ -32,13 +44,14 @@ LLMs hit token limits. Current solutions are lossy:
 
 ## The Solution
 
-A **6-step pipeline** that extracts semantic DNA from conversations:
+A pipeline that extracts the semantic structure of a conversation into an **SL document**
+([FORMAT.md](FORMAT.md)):
 
-1. **Extract semantic atoms** → tags (#relay #debug #auth)
-2. **Extract entities** → agents (@martin @kyma), systems (relay, cortex)
-3. **Extract causality** → action chains (debug → isolate → fix → validate)
-4. **Encode narrative** → glyph sequences (❌→🔧→✅) with embedded emotion
-5. **Encode affect** → feeling-states ([frustration→relief])
+1. **Extract topics** → tags (`#relay #debug #auth`)
+2. **Extract entities** → agents (`@martin @kyma`), systems (relay, cortex)
+3. **Extract causality** → `⇒` causes, `→` becomes
+4. **Encode narrative** → a timeline path (`▶ → ❌ → 🔄 → 💡 → ✅`)
+5. **Encode affect** → a feeling path in AnimaGlyph (`😠 → ⛔ → 😌`)
 6. **Compress structure** → hierarchical SL blocks
 
 ---
@@ -48,22 +61,22 @@ A **6-step pipeline** that extracts semantic DNA from conversations:
 ### Before (450 tokens)
 > So we spent about 2-3 hours tonight debugging the relay system. The issue was pretty frustrating because we kept getting 500 errors on the global-send endpoint...
 
-### After (68 tokens, 85% compression)
+### After
 ```
 #relay #debug #auth #emoji-identity
 @martin @kyma
 
 context: relay-messaging(auth+send)
 goal: fix-500-errors + restore-telegram
-timeline: 🌙 → ❌ → 🔧 → 🔄😑 → 💡 → ✅
+timeline: ▶ → ❌ → 🔄 → 💡 → ✅
 
-phase1:relay-debug
+phase1: relay-debug
   issue: 500-errors(global-send)
   cause: emoji-sequence-order($_SERVER parsing)
-  glyph: 🔄😑 → 🪛 → ✅😌
-  emotion: [frustration→stuck→relief]
+  glyph: 🔄 → 💡 ⇒ ✅
+  feel: 😠😠 → ⛔ → 😌
   fixes: $_SERVER-parsing | input-normalization
-  state: relay:operational | telegram:restored
+  state: ⏻ ⊗ ✅
 
 learning: emoji-sequence == identity | order matters
 ```
@@ -77,12 +90,16 @@ learning: emoji-sequence == identity | order matters
 | Doc | Description |
 |-----|-------------|
 | [README](README.md) | Overview & quick start |
-| [PIPELINE-SPEC](PIPELINE-SPEC.md) | Formal 6-step process |
-| [COMPRESSION-PROMPT](COMPRESSION-PROMPT.md) | Reusable compression template |
-| [FORMAT](FORMAT.md) | SL syntax reference |
-| [EXAMPLES](EXAMPLES.md) | 4 real-world compressions |
-| [INTEGRATION](INTEGRATION.md) | OpenClaw integration guide |
+| [SCHEMA](SCHEMA.md) | **The grammar: source of truth** |
+| [PRIMER](PRIMER.md) | Self-contained explainer |
+| [FORMAT](FORMAT.md) | SL documents: container + SemaLingua values |
 | [MEMORY_CRYSTAL](MEMORY_CRYSTAL.md) | Memory crystal & HISTORY_MAP spec |
+| [SL-POST/1](film/SL-POST-1.md) | Messages pinned to a grammar build |
+| [PIPELINE-SPEC](PIPELINE-SPEC.md) | Compression process *(pre-v1)* |
+| [COMPRESSION-PROMPT](COMPRESSION-PROMPT.md) | Compression template *(pre-v1)* |
+| [EXAMPLES](EXAMPLES.md) | Real-world compressions *(pre-v1)* |
+| [INTEGRATION](INTEGRATION.md) | OpenClaw integration guide *(pre-v1)* |
+| [WHITEPAPER](WHITEPAPER.md) | Deep dive & benchmarks *(pre-v1, superseded by PRIMER)* |
 | [CONTRIBUTING](CONTRIBUTING.md) | How to contribute |
 | [WHITEPAPER](WHITEPAPER.md) | Deep dive & benchmarks |
 
